@@ -39,7 +39,7 @@ module.exports = {
   port: Number(process.env.PORT) || 3000,
   trustProxy: process.env.TRUST_PROXY || (isProd ? '1' : ''),
   secret: loadSecret(),
-  siteUrl: (process.env.SITE_URL || '').replace(/\/$/, ''),
+  siteUrl: (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/$/, ''),
   session: { ttlMs: 8 * 60 * 60 * 1000, cookieName: isProd ? '__Host-sid' : 'sid' },
   csrfCookie: isProd ? '__Host-csrf' : 'csrf',
   pageSize: 25,
