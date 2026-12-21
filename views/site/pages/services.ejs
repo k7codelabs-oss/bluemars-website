@@ -1,0 +1,21 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { crumb: 'Services', heading: 'Services that *keep steel moving.*', sub: 'Complete steel detailing deliverables, produced in SDS/2 and checked before they reach your shop.' }) %>
+
+<section class="section section--tight">
+  <div class="wrap srows">
+    <% services.forEach((s, i) => { %>
+      <article class="srow" id="service-<%= s.id %>" data-reveal>
+        <div class="card__ic"><%- include('../partials/icon', { name: s.icon }) %></div>
+        <div>
+          <h2><%= s.title %></h2>
+          <p><%= s.summary %></p>
+          <% if (s.description) { %><div class="prose"><%- u.paras(s.description) %></div><% } %>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="/contact?service=<%= encodeURIComponent(s.title) %>#enquiry">Get a quote <%- include('../partials/icon', { name: 'arrow' }) %></a>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

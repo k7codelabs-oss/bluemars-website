@@ -1,0 +1,25 @@
+<div class="splash" aria-hidden="true">
+  <div class="splash__inner">
+    <img class="splash__logo" src="/img/logo.png" width="653" height="329" alt="">
+    <div class="splash__bar"></div>
+  </div>
+</div>
+<% const links = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/projects', 'Projects'], ['/careers', 'Careers'], ['/contact', 'Contact']];
+   const isActive = (href) => href === '/' ? path === '/' : path.startsWith(href); %>
+<header class="header" data-header>
+  <div class="wrap header__in">
+    <a class="brand" href="/" aria-label="<%= site.company_name %>: home">
+      <img src="/img/logo.png" width="653" height="329" alt="<%= site.company_name %>">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <% for (const [href, label] of links) { %><a href="<%= href %>" class="<%= isActive(href) ? 'is-active' : '' %>" <%- isActive(href) ? 'aria-current="page"' : '' %>><%= label %></a><% } %>
+    </nav>
+    <a class="btn btn--primary btn--sm header__cta" href="/contact#enquiry">Get a quote <%- include('icon', { name: 'arrow' }) %></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu" data-burger><span></span><span></span></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    <% for (const [href, label] of links) { %><a href="<%= href %>" class="<%= isActive(href) ? 'is-active' : '' %>"><%= label %></a><% } %>
+    <a class="btn btn--primary" href="/contact#enquiry">Get a quote <%- include('icon', { name: 'arrow' }) %></a>
+  </nav>
+</header>
+<main id="main">

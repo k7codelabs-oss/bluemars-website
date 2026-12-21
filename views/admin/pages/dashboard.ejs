@@ -1,0 +1,35 @@
+<%- include('../partials/top') %>
+<div class="kpis">
+  <a class="kpi" href="/admin/projects"><span>Projects</span><b><%= stats.projects %></b><small>in portfolio</small></a>
+  <a class="kpi" href="/admin/jobs"><span>Open jobs</span><b><%= stats.jobs %></b><small>accepting applications</small></a>
+  <a class="kpi kpi--accent" href="/admin/enquiries?status=new"><span>New enquiries</span><b><%= stats.newEnquiries %></b><small><%= stats.enquiries %> total</small></a>
+  <a class="kpi" href="/admin/applications?status=new"><span>New applications</span><b><%= stats.newApplications %></b><small><%= stats.applications %> total</small></a>
+</div>
+<div class="quick">
+  <a class="btn btn--primary" href="/admin/projects/new">+ Upload project</a>
+  <a class="btn" href="/admin/jobs/new">+ Post a job</a>
+  <a class="btn" href="/admin/settings">Edit site content</a>
+</div>
+<div class="cols">
+  <section class="panel">
+    <header><h2>Latest enquiries</h2><a href="/admin/enquiries">View all</a></header>
+    <% if (!enquiries.length) { %><p class="muted pad">No enquiries yet.</p><% } else { %>
+    <table class="table"><tbody>
+      <% for (const e of enquiries) { %>
+        <tr><td><a href="/admin/enquiries/<%= e.id %>"><b><%= e.name %></b></a><br><small class="muted"><%= e.company || e.email %></small></td>
+        <td><small><%= e.service %></small></td><td><span class="pill pill--<%= e.status %>"><%= e.status.replace('_', ' ') %></span></td><td class="muted nowrap"><small><%= u.formatDate(e.created_at) %></small></td></tr>
+      <% } %>
+    </tbody></table><% } %>
+  </section>
+  <section class="panel">
+    <header><h2>Latest applications</h2><a href="/admin/applications">View all</a></header>
+    <% if (!applications.length) { %><p class="muted pad">No applications yet.</p><% } else { %>
+    <table class="table"><tbody>
+      <% for (const a of applications) { %>
+        <tr><td><a href="/admin/applications/<%= a.id %>"><b><%= a.name %></b></a><br><small class="muted"><%= a.job_title %></small></td>
+        <td><span class="pill pill--<%= a.status %>"><%= a.status %></span></td><td class="muted nowrap"><small><%= u.formatDate(a.created_at) %></small></td></tr>
+      <% } %>
+    </tbody></table><% } %>
+  </section>
+</div>
+<%- include('../partials/bottom') %>

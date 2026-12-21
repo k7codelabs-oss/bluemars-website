@@ -1,0 +1,18 @@
+# /etc/caddy/Caddyfile: HTTPS certificates are obtained and renewed automatically.
+# Replace the domain. For a test server without a domain use <ip-with-dashes>.sslip.io,
+# e.g. 203-0-113-10.sslip.io
+www.example.com {
+	encode zstd gzip
+	request_body {
+		max_size 60MB
+	}
+	reverse_proxy 127.0.0.1:3000
+	log {
+		output file /var/log/caddy/bluemars.log
+	}
+}
+
+# Redirect the bare domain to www (delete if you use only one hostname)
+example.com {
+	redir https://www.example.com{uri} permanent
+}

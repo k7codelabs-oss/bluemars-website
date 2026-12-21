@@ -1,0 +1,45 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { crumb: 'Careers', heading: 'Build your career *in steel.*', sub: 'Join a focused team of detailers and checkers who take pride in getting every detail right.' }) %>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="grid grid--3">
+      <% for (const [ic, t, d] of [['cube', 'Real projects', 'Detail hospitals, stadiums, industrial plants and more, from day one.'], ['users', 'Learn from experts', 'Grow alongside experienced detailers and checkers in SDS/2.'], ['sparkle', 'Room to grow', 'Clear paths from modeller to checker to project lead.']]) { %>
+        <article class="card" data-reveal><div class="card__ic"><%- include('../partials/icon', { name: ic }) %></div><h3><%= t %></h3><p><%= d %></p></article>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">Open positions</span><h2><%- jobs.length ? `${jobs.length} open role${jobs.length > 1 ? 's' : ''}` : 'No open roles <em>right now</em>' %></h2></div></div>
+    <% if (jobs.length) { %>
+      <div class="jobs">
+        <% for (const j of jobs) { %>
+          <a class="job" href="/careers/<%= j.slug %>" data-reveal>
+            <div>
+              <h3><%= j.title %></h3>
+              <div class="meta">
+                <% if (j.department) { %><span><%- include('../partials/icon', { name: 'layers' }) %><%= j.department %></span><% } %>
+                <% if (j.location) { %><span><%- include('../partials/icon', { name: 'pin' }) %><%= j.location %></span><% } %>
+                <% if (j.experience) { %><span><%- include('../partials/icon', { name: 'clock' }) %><%= j.experience %></span><% } %>
+              </div>
+              <% if (j.summary) { %><p><%= j.summary %></p><% } %>
+            </div>
+            <div class="job__side"><span class="pill pill--soft"><%= j.type %></span><span class="arrow" aria-hidden="true"><%- include('../partials/icon', { name: 'arrow' }) %></span></div>
+          </a>
+        <% } %>
+      </div>
+    <% } else { %>
+      <div class="empty" data-reveal>
+        <h3>We're always glad to meet talented people</h3>
+        <p>There are no openings at the moment, but you're welcome to send us your CV and we'll keep it on file.</p>
+        <% if (site.email) { %><a class="btn btn--primary" href="mailto:<%= site.email %>?subject=<%= encodeURIComponent('Career enquiry') %>">Email your CV <%- include('../partials/icon', { name: 'send' }) %></a><% } %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

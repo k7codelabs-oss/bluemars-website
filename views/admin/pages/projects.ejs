@@ -1,0 +1,26 @@
+<%- include('../partials/top') %>
+<div class="toolbar"><span class="muted"><%= projects.length %> project(s)</span><a class="btn btn--primary" href="/admin/projects/new">+ Upload project</a></div>
+<section class="panel">
+  <% if (!projects.length) { %><p class="pad muted">No projects yet. <a href="/admin/projects/new">Upload your first project</a>.</p><% } else { %>
+  <table class="table">
+    <thead><tr><th></th><th>Project</th><th>Category</th><th>Images</th><th>Status</th><th>Order</th><th></th></tr></thead>
+    <tbody>
+    <% for (const p of projects) { %>
+      <tr>
+        <td class="thumbcell"><img src="<%= p.thumb ? '/uploads/projects/' + p.thumb : '/img/placeholder.svg' %>" alt="" width="72" height="54"></td>
+        <td><a href="/admin/projects/<%= p.id %>"><b><%= p.title %></b></a><br><small class="muted"><%= [p.location, p.year].filter(Boolean).join(' · ') %></small></td>
+        <td><%= p.category %></td>
+        <td><%= p.n_images %></td>
+        <td><span class="pill pill--<%= p.published ? 'open' : 'closed' %>"><%= p.published ? 'Published' : 'Draft' %></span><% if (p.featured) { %> <span class="pill pill--new">Featured</span><% } %></td>
+        <td><%= p.sort_order %></td>
+        <td class="actions">
+          <% if (p.published) { %><a href="/projects/<%= p.slug %>" target="_blank" rel="noopener">View</a><% } %>
+          <a href="/admin/projects/<%= p.id %>">Edit</a>
+          <form method="post" action="/admin/projects/<%= p.id %>/delete" data-confirm="Delete this project and all its images?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="linkbtn danger">Delete</button></form>
+        </td>
+      </tr>
+    <% } %>
+    </tbody>
+  </table><% } %>
+</section>
+<%- include('../partials/bottom') %>

@@ -1,0 +1,6 @@
+node_modules/
+.env
+storage/
+public/uploads/*
+!public/uploads/.gitkeep
+*.log

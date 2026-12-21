@@ -1,0 +1,54 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { heading: job.title, crumbs: [['/careers', 'Careers']], sub: [job.department, job.location, job.type].filter(Boolean).join(' · ') }) %>
+
+<section class="section section--tight">
+  <div class="wrap detail">
+    <div>
+      <% if (job.summary) { %><p class="lead"><%= job.summary %></p><% } %>
+      <% if (job.description) { %><h2 class="h3">What you'll do</h2><%- u.bullets(job.description) %><% } %>
+      <% if (job.requirements) { %><h2 class="h3">What we're looking for</h2><%- u.bullets(job.requirements) %><% } %>
+
+      <div class="formcard" id="apply">
+        <% if (sent) { %>
+          <div class="success" role="status"><div class="success__ic"><%- include('../partials/icon', { name: 'check' }) %></div><h2>Application received</h2><p class="muted">Thank you for applying. Our team will review your profile and contact you if it's a match.</p><a class="btn btn--ghost" href="/careers">Back to careers</a></div>
+        <% } else if (job.status !== 'open') { %>
+          <div class="alert alert--warn">This position is closed and no longer accepting applications.</div>
+        <% } else { %>
+          <h2>Apply for this role</h2>
+          <p>It takes about two minutes. Fields marked * are required.</p>
+          <%- include('../partials/errors') %>
+          <form method="post" action="/careers/<%= job.slug %>/apply#apply" enctype="multipart/form-data" class="form" data-form>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="form__row">
+              <label class="field"><span>Full name *</span><input name="name" required maxlength="120" autocomplete="name" value="<%= values.name || '' %>"></label>
+              <label class="field"><span>Email *</span><input type="email" name="email" required maxlength="254" autocomplete="email" value="<%= values.email || '' %>"></label>
+            </div>
+            <div class="form__row">
+              <label class="field"><span>Phone</span><input type="tel" name="phone" maxlength="25" autocomplete="tel" value="<%= values.phone || '' %>"></label>
+              <label class="field"><span>Experience</span><input name="experience" maxlength="60" placeholder="e.g. 4 years in SDS/2" value="<%= values.experience || '' %>"></label>
+            </div>
+            <label class="field"><span>Cover letter <small>(optional)</small></span><textarea name="cover_letter" rows="5" maxlength="5000"><%= values.cover_letter || '' %></textarea></label>
+            <label class="field"><span>Resume * <small>PDF, DOC or DOCX · max 5 MB</small></span>
+              <input type="file" name="resume" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+            <button class="btn btn--primary" type="submit">Submit application <%- include('../partials/icon', { name: 'send' }) %></button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+    <aside class="aside">
+      <div class="facts">
+        <h3>Role overview</h3>
+        <dl>
+          <% for (const [k, label] of [['department', 'Department'], ['location', 'Location'], ['type', 'Type'], ['experience', 'Experience'], ['salary', 'Salary']]) { if (job[k]) { %><div><dt><%= label %></dt><dd><%= job[k] %></dd></div><% } } %>
+          <div><dt>Posted</dt><dd><%= u.formatDate(job.created_at) %></dd></div>
+          <% if (job.closing_date) { %><div><dt>Apply by</dt><dd><%= u.formatDate(job.closing_date) %></dd></div><% } %>
+        </dl>
+        <% if (job.status === 'open' && !sent) { %><a class="btn btn--primary btn--block" href="#apply">Apply now</a><% } %>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

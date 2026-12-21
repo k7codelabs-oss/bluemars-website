@@ -1,0 +1,11 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<section class="errorpage">
+  <div class="wrap">
+    <span class="errorpage__code"><%= status %></span>
+    <h1 class="h3"><%= title %></h1>
+    <p><%= message %></p>
+    <a class="btn btn--primary" href="/">Back to home <%- include('../partials/icon', { name: 'arrow' }) %></a>
+  </div>
+</section>
+<%- include('../partials/footer') %>

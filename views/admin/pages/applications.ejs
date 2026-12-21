@@ -1,0 +1,34 @@
+<%- include('../partials/top') %>
+<form class="toolbar" method="get">
+  <select name="job" data-autosubmit>
+    <option value="">All jobs</option>
+    <% for (const j of jobs) { %><option value="<%= j.id %>" <%= jobId === j.id ? 'selected' : '' %>><%= j.title %></option><% } %>
+  </select>
+  <select name="status" data-autosubmit>
+    <option value="">All statuses</option>
+    <% for (const s of ['new', 'shortlisted', 'rejected', 'hired']) { %><option value="<%= s %>" <%= status === s ? 'selected' : '' %>><%= s[0].toUpperCase() + s.slice(1) %></option><% } %>
+  </select>
+  <button class="btn" type="submit">Filter</button>
+</form>
+<section class="panel">
+  <% if (!rows.length) { %><p class="pad muted">No applications found.</p><% } else { %>
+  <table class="table">
+    <thead><tr><th>#</th><th>Candidate</th><th>Position</th><th>Experience</th><th>Resume</th><th>Status</th><th>Applied</th></tr></thead>
+    <tbody>
+    <% for (const a of rows) { %>
+      <tr class="<%= a.status === 'new' ? 'is-new' : '' %>">
+        <td class="muted"><%= a.id %></td>
+        <td><a href="/admin/applications/<%= a.id %>"><b><%= a.name %></b></a><br><small class="muted"><%= a.email %></small></td>
+        <td><%= a.job_title %></td>
+        <td><%= a.experience %></td>
+        <td><a href="/admin/applications/<%= a.id %>/resume">Download</a></td>
+        <td><span class="pill pill--<%= a.status %>"><%= a.status %></span></td>
+        <td class="nowrap"><small><%= u.formatDate(a.created_at) %></small></td>
+      </tr>
+    <% } %>
+    </tbody>
+  </table><% } %>
+</section>
+<p class="muted"><%= total %> application(s)</p>
+<%- include('../partials/pager', { query: { job: jobId || '', status } }) %>
+<%- include('../partials/bottom') %>

@@ -1,0 +1,33 @@
+# systemd unit: /etc/systemd/system/bluemars.service
+# Runs the site as an unprivileged user, restarts on failure, and sandboxes the process.
+[Unit]
+Description=Blue Mars website
+After=network.target
+
+[Service]
+Type=simple
+User=bluemars
+Group=bluemars
+WorkingDirectory=/srv/bluemars/app
+ExecStart=/usr/bin/node --env-file=/srv/bluemars/app/.env --disable-warning=ExperimentalWarning src/server.js
+Restart=on-failure
+RestartSec=3
+Environment=NODE_ENV=production
+
+# Hardening: read-only system, writable only where the app stores data
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/srv/bluemars/app/storage /srv/bluemars/app/public/uploads
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title><%= title %> · Admin · <%= site.company_name %></title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/admin.css?v=<%= v %>">
+<script src="/js/admin.js?v=<%= v %>" defer></script>
+</head>
+<body class="admin">
+<aside class="side" data-side>
+  <a class="side__brand" href="/admin"><img src="/img/logo-light.png" width="653" height="329" alt="<%= site.company_name %>"></a>
+  <nav>
+    <% const nav = [['/admin', 'Dashboard', 'grid'], ['/admin/projects', 'Projects', 'cube'], ['/admin/jobs', 'Jobs', 'users'], ['/admin/enquiries', 'Enquiries', 'mail', counts.enquiries], ['/admin/applications', 'Applications', 'blueprint', counts.applications], ['/admin/services', 'Services', 'layers'], ['/admin/settings', 'Site settings', 'gear'], ['/admin/account', 'My account', 'lock']]; %>
+    <% for (const [href, label, ic, badge] of nav) { const active = href === '/admin' ? (path === '/admin' || path === '/admin/') : path.startsWith(href); %>
+      <a href="<%= href %>" class="<%= active ? 'is-active' : '' %>"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg?v=<%= v %>#<%= ic %>"></use></svg><%= label %><% if (badge) { %><b class="badge"><%= badge %></b><% } %></a>
+    <% } %>
+  </nav>
+  <div class="side__foot">
+    <a href="/" target="_blank" rel="noopener">View website ↗</a>
+    <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit">Sign out</button></form>
+  </div>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <button class="side-toggle" type="button" data-side-toggle aria-label="Toggle menu">☰</button>
+    <h1><%= title %></h1>
+    <span class="who">Signed in as <b><%= userName %></b></span>
+  </header>
+  <div class="content">
+    <% if (flash) { %><div class="alert alert--<%= flash.type %>" role="status"><%= flash.msg %></div><% } %>

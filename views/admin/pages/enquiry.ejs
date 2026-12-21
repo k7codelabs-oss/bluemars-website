@@ -1,0 +1,31 @@
+<%- include('../partials/top') %>
+<p><a href="/admin/enquiries">← All enquiries</a></p>
+<div class="formgrid">
+  <section class="panel pad">
+    <h2><%= e.name %><% if (e.company) { %> <small class="muted">· <%= e.company %></small><% } %></h2>
+    <dl class="dl">
+      <dt>Email</dt><dd><a href="mailto:<%= e.email %>"><%= e.email %></a></dd>
+      <% if (e.phone) { %><dt>Phone</dt><dd><a href="tel:<%= e.phone.replace(/[^\d+]/g, '') %>"><%= e.phone %></a></dd><% } %>
+      <% if (e.service) { %><dt>Service</dt><dd><%= e.service %></dd><% } %>
+      <dt>Received</dt><dd><%= e.created_at %> UTC</dd>
+    </dl>
+    <h3>Message</h3>
+    <div class="message"><%= e.message %></div>
+    <a class="btn btn--primary" href="mailto:<%= e.email %>?subject=<%= encodeURIComponent('Re: your enquiry to ' + site.company_name) %>">Reply by email</a>
+  </section>
+  <aside>
+    <form class="panel pad form" method="post" action="/admin/enquiries/<%= e.id %>">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <h3>Follow-up</h3>
+      <label>Status
+        <select name="status"><% for (const [k, l] of [['new', 'New'], ['in_progress', 'In progress'], ['closed', 'Closed']]) { %><option value="<%= k %>" <%= e.status === k ? 'selected' : '' %>><%= l %></option><% } %></select>
+      </label>
+      <label>Internal notes<textarea name="notes" rows="6" maxlength="5000"><%= e.notes %></textarea></label>
+      <button class="btn btn--primary btn--block" type="submit">Save</button>
+    </form>
+    <form method="post" action="/admin/enquiries/<%= e.id %>/delete" data-confirm="Permanently delete this enquiry?">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn--danger btn--block">Delete enquiry</button>
+    </form>
+  </aside>
+</div>
+<%- include('../partials/bottom') %>

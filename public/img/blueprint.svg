@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" fill="none">
+<defs><pattern id="s" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" stroke="#ffffff" stroke-opacity=".06"/></pattern>
+<pattern id="L" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0v100" stroke="#ffffff" stroke-opacity=".1"/></pattern></defs>
+<rect width="560" height="440" fill="#0f2238"/><rect width="560" height="440" fill="url(#s)"/><rect width="560" height="440" fill="url(#L)"/>
+<g stroke="#e6edf5" stroke-width="2.4">
+<path d="M190 60h180v18h-80v222h80v18H190v-18h80V78h-80z"/>
+<path d="M130 318h300v22H130z"/>
+<path d="M210 340v50M350 340v50" stroke-dasharray="6 5" stroke-opacity=".7"/>
+</g>
+<g stroke="#f05a1a" stroke-width="2.4">
+<path d="M290 200h70l-70 70z"/><path d="M270 200h-70l70 70z"/>
+<circle cx="170" cy="329" r="6"/><circle cx="390" cy="329" r="6"/><circle cx="230" cy="329" r="6"/><circle cx="330" cy="329" r="6"/>
+</g>
+<g stroke="#8fa6bf" stroke-width="1">
+<path d="M130 365v40M430 365v40M130 395h300"/><path d="M125 400l10-10M425 400l10-10"/>
+<path d="M455 60h30M455 318h30M475 60v258"/><path d="M470 65l10-10M470 323l10-10"/>
+<path d="M370 120l60-40h70"/>
+</g>
+<g font-family="sans-serif" font-size="12" font-weight="600" fill="#8fa6bf" letter-spacing="1">
+<text x="250" y="420">PL 600×25</text><text x="482" y="195" transform="rotate(90 482 195)">W14×90</text>
+<text x="438" y="74">CJP WELD · TYP.</text>
+<text x="24" y="32" fill="#f05a1a">DETAIL 3 — COLUMN BASE</text><text x="24" y="50">SCALE 1:10</text>
+</g>
+<rect x="400" y="360" width="140" height="62" stroke="#8fa6bf" stroke-opacity=".6"/>
+<g font-family="sans-serif" font-size="10" fill="#8fa6bf"><text x="410" y="380">DWG  S-301</text><text x="410" y="396">REV  C</text><text x="410" y="412">CHK  ✓ QA</text></g>
+</svg>

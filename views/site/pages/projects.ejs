@@ -1,0 +1,21 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { crumb: 'Projects', heading: 'Our *work*', sub: 'A selection of detailing samples and projects modelled by our team.' }) %>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <% if (categories.length > 1) { %>
+      <nav class="filters" aria-label="Filter by category" data-reveal>
+        <a href="/projects" class="<%= !category ? 'is-active' : '' %>">All</a>
+        <% for (const c of categories) { %><a href="/projects?category=<%= encodeURIComponent(c.category) %>" class="<%= category === c.category ? 'is-active' : '' %>"><%= c.category %><small><%= c.n %></small></a><% } %>
+      </nav>
+    <% } %>
+    <% if (projects.length) { %>
+      <div class="grid grid--3"><% for (const p of projects) { %><%- include('../partials/project-card', { p }) %><% } %></div>
+    <% } else { %>
+      <div class="empty"><h3>No projects to show yet</h3><p>We're adding our latest work. In the meantime, tell us about yours.</p><a class="btn btn--primary" href="/contact#enquiry">Start a project</a></div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

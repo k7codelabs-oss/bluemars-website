@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sign in · <%= site.company_name %></title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/admin.css?v=<%= v %>">
+</head>
+<body class="login">
+  <form class="login__card" method="post" action="/admin/login">
+    <img class="login__logo" src="/img/logo.png" width="653" height="329" alt="Blue Mars Private Limited">
+    <h1><%= site.company_name %></h1>
+    <p>Sign in to manage your website</p>
+    <% if (error) { %><div class="alert alert--error" role="alert"><%= error %></div><% } %>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="next" value="<%= next %>">
+    <label>Email<input type="email" name="email" required autocomplete="username" value="<%= email %>" autofocus></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+    <button class="btn btn--primary btn--block" type="submit">Sign in</button>
+    <a class="back" href="/">← Back to website</a>
+  </form>
+</body>
+</html>

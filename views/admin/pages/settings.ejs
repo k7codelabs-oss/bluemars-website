@@ -1,0 +1,60 @@
+<%- include('../partials/top') %>
+<form class="form" method="post" action="/admin/settings">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <section class="panel pad">
+    <h3>Company</h3>
+    <div class="row">
+      <label>Company name<input name="company_name" maxlength="120" value="<%= s.company_name %>"></label>
+      <label>Tagline<input name="tagline" maxlength="160" value="<%= s.tagline %>"></label>
+    </div>
+    <label>SEO description<textarea name="seo_description" rows="2" maxlength="300"><%= s.seo_description %></textarea></label>
+  </section>
+  <section class="panel pad">
+    <h3>Home page</h3>
+    <label>Hero heading <small>(wrap words in *asterisks* for the blue italic accent)</small><input name="hero_title" maxlength="160" value="<%= s.hero_title %>"></label>
+    <label>Sectors marquee <small>(comma-separated)</small><textarea name="sectors" rows="2"><%= s.sectors %></textarea></label>
+    <label>Hero text<textarea name="hero_text" rows="3"><%= s.hero_text %></textarea></label>
+    <div class="row">
+      <% for (const i of [1, 2, 3, 4]) { %>
+        <div class="stack">
+          <label>Stat <%= i %> number<input name="stat_<%= i %>_value" maxlength="12" value="<%= s['stat_' + i + '_value'] %>"></label>
+          <label>Stat <%= i %> label<input name="stat_<%= i %>_label" maxlength="40" value="<%= s['stat_' + i + '_label'] %>"></label>
+        </div>
+      <% } %>
+    </div>
+  </section>
+  <section class="panel pad">
+    <h3>About</h3>
+    <label>Short intro <small>(home page &amp; footer)</small><textarea name="about_short" rows="3"><%= s.about_short %></textarea></label>
+    <label>Full story <small>(About page — blank line = new paragraph)</small><textarea name="about_long" rows="7"><%= s.about_long %></textarea></label>
+    <div class="row">
+      <label>Mission<textarea name="mission" rows="2"><%= s.mission %></textarea></label>
+      <label>Vision<textarea name="vision" rows="2"><%= s.vision %></textarea></label>
+    </div>
+  </section>
+  <section class="panel pad">
+    <h3>Contact details</h3>
+    <div class="row">
+      <label>Phone<input name="phone" maxlength="40" value="<%= s.phone %>"></label>
+      <label>Public email<input type="email" name="email" maxlength="254" value="<%= s.email %>"></label>
+      <label>Notification email <small>(receives new enquiries)</small><input type="email" name="notify_email" maxlength="254" value="<%= s.notify_email %>"></label>
+    </div>
+    <div class="row">
+      <label>Address<textarea name="address" rows="3"><%= s.address %></textarea></label>
+      <div class="stack">
+        <label>Working hours<input name="hours" maxlength="120" value="<%= s.hours %>"></label>
+        <label>Google Maps search <small>(address or place name — leave empty to hide map)</small><input name="map_query" maxlength="200" value="<%= s.map_query %>"></label>
+      </div>
+    </div>
+  </section>
+  <section class="panel pad">
+    <h3>Social links <small class="muted">(full https:// URLs)</small></h3>
+    <div class="row">
+      <% for (const k of ['linkedin', 'facebook', 'instagram', 'youtube', 'x']) { %>
+        <label><%= k === 'x' ? 'X / Twitter' : k[0].toUpperCase() + k.slice(1) %><input type="url" name="<%= k %>" maxlength="300" value="<%= s[k] %>" placeholder="https://"></label>
+      <% } %>
+    </div>
+  </section>
+  <div class="sticky-save"><button class="btn btn--primary" type="submit">Save settings</button></div>
+</form>
+<%- include('../partials/bottom') %>

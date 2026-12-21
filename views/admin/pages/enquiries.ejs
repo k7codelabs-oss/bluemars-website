@@ -1,0 +1,32 @@
+<%- include('../partials/top') %>
+<form class="toolbar" method="get">
+  <input type="search" name="q" value="<%= q %>" placeholder="Search name, email, company, message…">
+  <select name="status" data-autosubmit>
+    <option value="">All statuses</option>
+    <% for (const [k, l] of [['new', 'New'], ['in_progress', 'In progress'], ['closed', 'Closed']]) { %><option value="<%= k %>" <%= status === k ? 'selected' : '' %>><%= l %></option><% } %>
+  </select>
+  <button class="btn" type="submit">Filter</button>
+  <span class="spacer"></span>
+  <a class="btn" href="/admin/enquiries/export.csv?<%= new URLSearchParams({ q, status }).toString() %>">Export CSV</a>
+</form>
+<section class="panel">
+  <% if (!rows.length) { %><p class="pad muted">No enquiries found.</p><% } else { %>
+  <table class="table">
+    <thead><tr><th>#</th><th>From</th><th>Service</th><th>Message</th><th>Status</th><th>Received</th></tr></thead>
+    <tbody>
+    <% for (const e of rows) { %>
+      <tr class="<%= e.status === 'new' ? 'is-new' : '' %>">
+        <td class="muted"><%= e.id %></td>
+        <td><a href="/admin/enquiries/<%= e.id %>"><b><%= e.name %></b></a><br><small class="muted"><%= e.company ? e.company + ' · ' : '' %><%= e.email %></small></td>
+        <td><small><%= e.service %></small></td>
+        <td class="clip"><small><%= e.message.slice(0, 120) %><%= e.message.length > 120 ? '…' : '' %></small></td>
+        <td><span class="pill pill--<%= e.status %>"><%= e.status.replace('_', ' ') %></span></td>
+        <td class="nowrap"><small><%= u.formatDate(e.created_at) %></small></td>
+      </tr>
+    <% } %>
+    </tbody>
+  </table><% } %>
+</section>
+<p class="muted"><%= total %> enquiry(ies)</p>
+<%- include('../partials/pager', { query: { q, status } }) %>
+<%- include('../partials/bottom') %>

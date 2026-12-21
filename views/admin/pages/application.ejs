@@ -1,0 +1,27 @@
+<%- include('../partials/top') %>
+<p><a href="/admin/applications">← All applications</a></p>
+<div class="formgrid">
+  <section class="panel pad">
+    <h2><%= a.name %> <small class="muted">· <%= a.job_title %></small></h2>
+    <dl class="dl">
+      <dt>Email</dt><dd><a href="mailto:<%= a.email %>"><%= a.email %></a></dd>
+      <% if (a.phone) { %><dt>Phone</dt><dd><a href="tel:<%= a.phone.replace(/[^\d+]/g, '') %>"><%= a.phone %></a></dd><% } %>
+      <% if (a.experience) { %><dt>Experience</dt><dd><%= a.experience %></dd><% } %>
+      <dt>Applied</dt><dd><%= a.created_at %> UTC</dd>
+      <dt>Resume</dt><dd><a class="btn btn--primary" href="/admin/applications/<%= a.id %>/resume">Download resume</a> <small class="muted"><%= a.resume_original %></small></dd>
+    </dl>
+    <% if (a.cover_letter) { %><h3>Cover letter</h3><div class="message"><%= a.cover_letter %></div><% } %>
+  </section>
+  <aside>
+    <form class="panel pad form" method="post" action="/admin/applications/<%= a.id %>">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <h3>Status</h3>
+      <select name="status"><% for (const s of ['new', 'shortlisted', 'rejected', 'hired']) { %><option value="<%= s %>" <%= a.status === s ? 'selected' : '' %>><%= s[0].toUpperCase() + s.slice(1) %></option><% } %></select>
+      <button class="btn btn--primary btn--block" type="submit">Update status</button>
+    </form>
+    <form method="post" action="/admin/applications/<%= a.id %>/delete" data-confirm="Permanently delete this application and resume?">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn--danger btn--block">Delete application</button>
+    </form>
+  </aside>
+</div>
+<%- include('../partials/bottom') %>

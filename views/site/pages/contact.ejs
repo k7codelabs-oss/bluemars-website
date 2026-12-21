@@ -1,0 +1,58 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { crumb: 'Contact', heading: "Let's talk about *your project.*", sub: 'Share a few details and our team will get back to you with a quote.' }) %>
+
+<section class="section section--tight">
+  <div class="wrap contact">
+    <div data-reveal>
+      <span class="kicker">Get in touch</span>
+      <h2>Quotes, questions <em>or revisions</em></h2>
+      <p>Send us your drawings and requirements. We'll review the scope and reply with a clear, fixed quote.</p>
+      <div class="cinfo">
+        <% if (site.email) { %><a href="mailto:<%= site.email %>"><span class="tag__ic"><%- include('../partials/icon', { name: 'mail' }) %></span><span><small>Email us</small><b><%= site.email %></b></span></a><% } %>
+        <% if (site.phone) { %><a href="tel:<%= site.phone.replace(/[^\d+]/g, '') %>"><span class="tag__ic"><%- include('../partials/icon', { name: 'phone' }) %></span><span><small>Call us</small><b><%= site.phone %></b></span></a><% } %>
+        <% if (site.hours) { %><div><span class="tag__ic tag__ic--green"><%- include('../partials/icon', { name: 'clock' }) %></span><span><small>Availability</small><b><%= site.hours %></b></span></div><% } %>
+        <% if (site.address) { %><div><span class="tag__ic tag__ic--red"><%- include('../partials/icon', { name: 'pin' }) %></span><span><small>Office</small><b><%- u.esc(site.address).replace(/\n/g, '<br>') %></b></span></div><% } %>
+      </div>
+      <div class="next">
+        <h3>What happens next</h3>
+        <ol><li>We review your enquiry and drawings.</li><li>You receive a clear quote and schedule.</li><li>We start detailing as soon as you approve.</li></ol>
+      </div>
+    </div>
+
+    <div class="formcard" id="enquiry" data-reveal>
+      <% if (sent) { %>
+        <div class="success" role="status"><div class="success__ic"><%- include('../partials/icon', { name: 'check' }) %></div><h2>Thank you!</h2><p class="muted">Your enquiry has been received. Our team will get back to you shortly.</p><a class="btn btn--ghost" href="/projects">Browse our work</a></div>
+      <% } else { %>
+        <h2>Request a quote</h2>
+        <p>Fields marked * are required.</p>
+        <%- include('../partials/errors') %>
+        <form method="post" action="/contact#enquiry" class="form" data-form>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="form__row">
+            <label class="field"><span>Name *</span><input name="name" required maxlength="120" autocomplete="name" value="<%= values.name || '' %>"></label>
+            <label class="field"><span>Email *</span><input type="email" name="email" required maxlength="254" autocomplete="email" value="<%= values.email || '' %>"></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span>Phone</span><input type="tel" name="phone" maxlength="25" autocomplete="tel" value="<%= values.phone || '' %>"></label>
+            <label class="field"><span>Company</span><input name="company" maxlength="120" autocomplete="organization" value="<%= values.company || '' %>"></label>
+          </div>
+          <label class="field"><span>Service</span>
+            <select name="service">
+              <option value="">Select a service…</option>
+              <% for (const s of navServices) { %><option <%= values.service === s.title ? 'selected' : '' %>><%= s.title %></option><% } %>
+              <option <%= values.service === 'Other' ? 'selected' : '' %>>Other</option>
+            </select>
+          </label>
+          <label class="field"><span>Project details *</span><textarea name="message" rows="6" required minlength="10" maxlength="5000" placeholder="Building type, approximate tonnage, deadline, deliverables…"><%= values.message || '' %></textarea></label>
+          <button class="btn btn--primary" type="submit">Send enquiry <%- include('../partials/icon', { name: 'send' }) %></button>
+          <p class="fine">Your details are only used to respond to your enquiry.<% if (site.email) { %> Large drawing sets? Email them to <a class="link" href="mailto:<%= site.email %>"><%= site.email %></a>.<% } %></p>
+        </form>
+      <% } %>
+    </div>
+  </div>
+  <% if (site.map_query) { %><div class="wrap"><iframe class="map" title="Office location" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/maps?q=<%= encodeURIComponent(site.map_query) %>&amp;output=embed"></iframe></div><% } %>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,43 @@
+<%- include('../partials/head', { ogImage: images[0] ? '/uploads/projects/' + images[0].file : '' }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { heading: project.title, crumbs: [['/projects', 'Projects']], sub: project.summary }) %>
+
+<section class="section section--tight">
+  <div class="wrap detail">
+    <div>
+      <div class="gallery" data-gallery>
+        <figure class="gallery__main">
+          <img src="<%= images[0] ? '/uploads/projects/' + images[0].file : '/img/placeholder.svg' %>" alt="<%= project.title %>" width="<%= images[0]?.width || 1200 %>" height="<%= images[0]?.height || 800 %>" data-gallery-main>
+        </figure>
+        <% if (images.length > 1) { %>
+          <div class="gallery__thumbs">
+            <% images.forEach((img, i) => { %><button type="button" class="<%= i === 0 ? 'is-active' : '' %>" data-full="/uploads/projects/<%= img.file %>" aria-label="Show image <%= i + 1 %>"><img src="/uploads/projects/<%= img.thumb %>" alt="" loading="lazy" width="160" height="120"></button><% }) %>
+          </div>
+        <% } %>
+      </div>
+      <div class="prose" data-reveal><%- u.paras(project.description) %></div>
+    </div>
+    <aside class="aside">
+      <div class="facts">
+        <h3>Project details</h3>
+        <dl>
+          <% for (const [k, label] of [['category', 'Category'], ['client', 'Client'], ['location', 'Location'], ['year', 'Year'], ['tonnage', 'Tonnage'], ['scope', 'Scope']]) { if (project[k]) { %>
+            <div><dt><%= label %></dt><dd><%= project[k] %></dd></div>
+          <% } } %>
+        </dl>
+        <a class="btn btn--primary btn--block" href="/contact#enquiry">Discuss a similar project</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<% if (related.length) { %>
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="head" data-reveal><div><span class="kicker">More work</span><h2>Related <em>projects</em></h2></div><a class="link" href="/projects">All projects <%- include('../partials/icon', { name: 'arrow' }) %></a></div>
+    <div class="grid grid--3"><% for (const p of related) { %><%- include('../partials/project-card', { p }) %><% } %></div>
+  </div>
+</section>
+<% } %>
+
+<%- include('../partials/footer') %>

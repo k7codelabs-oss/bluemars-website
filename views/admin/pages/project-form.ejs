@@ -1,0 +1,61 @@
+<%- include('../partials/top') %>
+<% if (errors.length) { %><div class="alert alert--error"><%= errors.join(' ') %></div><% } %>
+<form class="form" method="post" action="/admin/projects/save" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <input type="hidden" name="id" value="<%= project.id || '' %>">
+  <div class="formgrid">
+    <section class="panel pad">
+      <label>Project title *<input name="title" required maxlength="160" value="<%= project.title || '' %>"></label>
+      <div class="row">
+        <label>Category / sector<input name="category" maxlength="80" list="cats" value="<%= project.category || '' %>" placeholder="e.g. Industrial"></label>
+        <datalist id="cats"><% for (const c of categories) { %><option value="<%= c %>"><% } %></datalist>
+        <label>Client<input name="client" maxlength="120" value="<%= project.client || '' %>"></label>
+      </div>
+      <div class="row">
+        <label>Location<input name="location" maxlength="120" value="<%= project.location || '' %>"></label>
+        <label>Year<input name="year" maxlength="10" value="<%= project.year || '' %>"></label>
+        <label>Steel tonnage<input name="tonnage" maxlength="40" value="<%= project.tonnage || '' %>" placeholder="e.g. 2,400 tons"></label>
+      </div>
+      <label>Scope of work<input name="scope" maxlength="300" value="<%= project.scope || '' %>" placeholder="e.g. Steel detailing, connection design, BIM"></label>
+      <label>Short summary <small>(shown on cards and search results)</small><textarea name="summary" rows="2" maxlength="400"><%= project.summary || '' %></textarea></label>
+      <label>Full description <small>(blank line = new paragraph)</small><textarea name="description" rows="10" maxlength="20000"><%= project.description || '' %></textarea></label>
+    </section>
+    <aside>
+      <section class="panel pad">
+        <h3>Publishing</h3>
+        <label class="check"><input type="checkbox" name="published" <%= project.published ? 'checked' : '' %>> Published (visible on website)</label>
+        <label class="check"><input type="checkbox" name="featured" <%= project.featured ? 'checked' : '' %>> Featured on home page</label>
+        <label>Display order<input type="number" name="sort_order" value="<%= project.sort_order || 0 %>"></label>
+        <% if (project.id) { %><label>URL slug<input name="slug" maxlength="80" value="<%= project.slug || '' %>"></label><% } %>
+        <button class="btn btn--primary btn--block" type="submit">Save project</button>
+        <% if (project.id && project.published) { %><a class="btn btn--block" href="/projects/<%= project.slug %>" target="_blank" rel="noopener">View on site ↗</a><% } %>
+      </section>
+      <section class="panel pad">
+        <h3>Upload images</h3>
+        <label class="drop">
+          <input type="file" name="images" multiple accept="image/jpeg,image/png,image/webp,image/avif,image/gif" data-preview="#preview">
+          <span>Click or drop images here<br><small>JPG, PNG, WebP · up to 10 MB each · auto-optimised</small></span>
+        </label>
+        <div class="preview" id="preview"></div>
+      </section>
+    </aside>
+  </div>
+  <% if (images.length) { %>
+    <section class="panel pad">
+      <h3>Gallery (<%= images.length %>)</h3>
+      <p class="muted">Choose the cover image, or tick images to delete, then click <b>Save project</b>.</p>
+      <div class="imggrid">
+        <% for (const img of images) { %>
+          <figure>
+            <img src="/uploads/projects/<%= img.thumb %>" alt="" loading="lazy" width="240" height="180">
+            <figcaption>
+              <label><input type="radio" name="cover_image" value="<%= img.id %>" <%= (project.cover_image === img.id || (!project.cover_image && img === images[0])) ? 'checked' : '' %>> Cover</label>
+              <label class="danger"><input type="checkbox" name="delete_images" value="<%= img.id %>"> Delete</label>
+            </figcaption>
+          </figure>
+        <% } %>
+      </div>
+    </section>
+  <% } %>
+</form>
+<%- include('../partials/bottom') %>

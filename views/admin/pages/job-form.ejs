@@ -1,0 +1,36 @@
+<%- include('../partials/top') %>
+<% if (errors.length) { %><div class="alert alert--error"><%= errors.join(' ') %></div><% } %>
+<form class="form" method="post" action="/admin/jobs/save">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <input type="hidden" name="id" value="<%= job.id || '' %>">
+  <div class="formgrid">
+    <section class="panel pad">
+      <label>Job title *<input name="title" required maxlength="160" value="<%= job.title || '' %>"></label>
+      <div class="row">
+        <label>Department<input name="department" maxlength="80" value="<%= job.department || '' %>"></label>
+        <label>Location<input name="location" maxlength="120" value="<%= job.location || '' %>" placeholder="e.g. Remote / City"></label>
+      </div>
+      <div class="row">
+        <label>Employment type
+          <select name="type"><% for (const t of ['Full-time', 'Part-time', 'Contract', 'Internship', 'Freelance']) { %><option <%= job.type === t ? 'selected' : '' %>><%= t %></option><% } %></select>
+        </label>
+        <label>Experience<input name="experience" maxlength="60" value="<%= job.experience || '' %>" placeholder="e.g. 3–5 years"></label>
+        <label>Salary <small>(optional)</small><input name="salary" maxlength="80" value="<%= job.salary || '' %>"></label>
+      </div>
+      <label>Short summary<textarea name="summary" rows="2" maxlength="400"><%= job.summary || '' %></textarea></label>
+      <label>Responsibilities <small>(one per line)</small><textarea name="description" rows="7" maxlength="20000"><%= job.description || '' %></textarea></label>
+      <label>Requirements <small>(one per line)</small><textarea name="requirements" rows="7" maxlength="10000"><%= job.requirements || '' %></textarea></label>
+    </section>
+    <aside>
+      <section class="panel pad">
+        <h3>Status</h3>
+        <label class="check"><input type="radio" name="status" value="open" <%= job.status !== 'closed' ? 'checked' : '' %>> Open — accepting applications</label>
+        <label class="check"><input type="radio" name="status" value="closed" <%= job.status === 'closed' ? 'checked' : '' %>> Closed — hidden from careers page</label>
+        <label>Closing date <small>(optional)</small><input type="date" name="closing_date" value="<%= job.closing_date || '' %>"></label>
+        <button class="btn btn--primary btn--block" type="submit"><%= job.id ? 'Save changes' : 'Publish job' %></button>
+        <% if (job.id) { %><a class="btn btn--block" href="/admin/applications?job=<%= job.id %>">View applications</a><% } %>
+      </section>
+    </aside>
+  </div>
+</form>
+<%- include('../partials/bottom') %>

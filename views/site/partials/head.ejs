@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<% const pageTitle = title ? `${title} · ${site.company_name}` : `${site.company_name} · ${site.tagline}`;
+   const pageDesc = (typeof description !== 'undefined' && description) || site.seo_description; %>
+<title><%= pageTitle %></title>
+<meta name="description" content="<%= pageDesc %>">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="<%= siteUrl + path %>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<%= site.company_name %>">
+<meta property="og:title" content="<%= pageTitle %>">
+<meta property="og:description" content="<%= pageDesc %>">
+<meta property="og:url" content="<%= siteUrl + path %>">
+<meta property="og:image" content="<%= siteUrl + ((typeof ogImage !== 'undefined' && ogImage) || '/img/logo.png') %>">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/logo.png">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=<%= v %>">
+<script src="/js/boot.js?v=<%= v %>"></script>
+<script src="/js/site.js?v=<%= v %>" defer></script>
+<script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: site.company_name, url: siteUrl, logo: siteUrl + '/img/logo.png', email: site.email || undefined, telephone: site.phone || undefined }).replace(/</g, '\\u003c') %></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>

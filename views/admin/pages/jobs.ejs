@@ -1,0 +1,25 @@
+<%- include('../partials/top') %>
+<div class="toolbar"><span class="muted"><%= jobs.length %> job(s)</span><a class="btn btn--primary" href="/admin/jobs/new">+ Post a job</a></div>
+<section class="panel">
+  <% if (!jobs.length) { %><p class="pad muted">No jobs posted yet.</p><% } else { %>
+  <table class="table">
+    <thead><tr><th>Position</th><th>Location</th><th>Type</th><th>Applications</th><th>Status</th><th>Posted</th><th></th></tr></thead>
+    <tbody>
+    <% for (const j of jobs) { %>
+      <tr>
+        <td><a href="/admin/jobs/<%= j.id %>"><b><%= j.title %></b></a><br><small class="muted"><%= j.department %></small></td>
+        <td><%= j.location %></td><td><%= j.type %></td>
+        <td><a href="/admin/applications?job=<%= j.id %>"><%= j.n_apps %></a></td>
+        <td><span class="pill pill--<%= j.status %>"><%= j.status %></span></td>
+        <td class="nowrap"><small><%= u.formatDate(j.created_at) %></small></td>
+        <td class="actions">
+          <a href="/careers/<%= j.slug %>" target="_blank" rel="noopener">View</a>
+          <a href="/admin/jobs/<%= j.id %>">Edit</a>
+          <form method="post" action="/admin/jobs/<%= j.id %>/delete" data-confirm="Delete this job posting?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="linkbtn danger">Delete</button></form>
+        </td>
+      </tr>
+    <% } %>
+    </tbody>
+  </table><% } %>
+</section>
+<%- include('../partials/bottom') %>
