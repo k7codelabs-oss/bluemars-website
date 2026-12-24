@@ -18,7 +18,7 @@ const files = () => new Set(fs.readdirSync(t.paths.projectImages));
 
 test('every admin page renders for a signed-in admin', async () => {
   for (const url of ['/admin', '/admin/projects', '/admin/projects/new', '/admin/projects/1', '/admin/jobs', '/admin/jobs/new',
-    '/admin/enquiries', '/admin/applications', '/admin/services', '/admin/settings', '/admin/account']) {
+    '/admin/enquiries', '/admin/applications', '/admin/services', '/admin/settings', '/admin/account', '/admin/drawings', '/admin/backgrounds']) {
     const res = await admin.get(url);
     assert.equal(res.status, 200, url);
     assert.match(res.text_, /Signed in as/, url);
@@ -168,15 +168,16 @@ test('applications: view, download resume, update status, delete removes file', 
 
 test('services: add, edit, delete; invalid icon falls back', async () => {
   let _csrf = await admin.csrf('/admin/services');
-  await admin.post('/admin/services/save', { _csrf, title: 'Connection Design', summary: 'Engineered connections.', icon: '"><script>', published: 'on' });
+  await admin.post('/admin/services/save', { _csrf, title: 'Steel Erection Support', summary: 'Engineered connections.', icon: '"><script>', published: 'on', menu_group: 'Steel Detailing', menu_label: 'Erection support' });
   const pub = await t.client().get('/services');
-  assert.match(pub.text_, /Connection Design/);
+  assert.match(pub.text_, /Steel Erection Support/);
+  assert.match(pub.text_, /class="dd__item" href="\/services#service-\d+"><span class="dd__ic">[\s\S]*?<\/span>Erection support<\/a>/, 'joins the Steel Detailing dropdown');
   assert.ok(!pub.text_.includes('"><script>'));
   const page = await admin.get('/admin/services');
-  const id = page.text_.match(/name="id" value="(\d+)">\s*<h3>Connection Design/)[1];
+  const id = page.text_.match(/name="id" value="(\d+)">\s*<h3>Steel Erection Support/)[1];
   _csrf = await admin.csrf('/admin/services');
   await admin.post(`/admin/services/${id}/delete`, { _csrf });
-  assert.ok(!(await t.client().get('/services')).text_.includes('Connection Design'));
+  assert.ok(!(await t.client().get('/services')).text_.includes('Steel Erection Support'));
 });
 
 test('settings: saved values appear on the site; unsafe social URLs are dropped', async () => {

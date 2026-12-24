@@ -1,6 +1,6 @@
 <%- include('../partials/top') %>
-<p class="muted">Services appear on the home page, the Services page, the footer and the enquiry form dropdown.</p>
-<% for (const s of [...services, { id: '', title: '', summary: '', description: '', icon: 'beam', sort_order: services.length, published: 1 }]) { %>
+<p class="muted">Services appear on the home page, the Services page, the footer, the enquiry form dropdown and the <b>Services</b> menu. Services with the same <b>menu group</b> (e.g. "Steel Detailing") are shown together in the menu; the <b>menu label</b> is the short name used there.</p>
+<% for (const s of [...services, { id: '', title: '', summary: '', description: '', icon: 'beam', menu_group: '', menu_label: '', sort_order: services.length, published: 1 }]) { %>
   <form class="panel pad form svcform" method="post" action="/admin/services/save">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <input type="hidden" name="id" value="<%= s.id %>">
@@ -9,6 +9,10 @@
       <label>Title<input name="title" maxlength="120" value="<%= s.title %>" <%= s.id ? 'required' : '' %>></label>
       <label>Icon<select name="icon"><% for (const ic of icons) { %><option <%= s.icon === ic ? 'selected' : '' %>><%= ic %></option><% } %></select></label>
       <label>Order<input type="number" name="sort_order" value="<%= s.sort_order %>"></label>
+    </div>
+    <div class="row">
+      <label>Menu group <small>(optional, e.g. Steel Detailing)</small><input name="menu_group" maxlength="60" list="svc-groups" value="<%= s.menu_group %>"></label>
+      <label>Menu label <small>(optional short name, e.g. Main Steel)</small><input name="menu_label" maxlength="60" value="<%= s.menu_label %>"></label>
     </div>
     <label>Short summary<textarea name="summary" rows="2" maxlength="400"><%= s.summary %></textarea></label>
     <label>Detailed description <small>(Services page; optional)</small><textarea name="description" rows="3" maxlength="5000"><%= s.description %></textarea></label>
@@ -19,4 +23,5 @@
     </div>
   </form>
 <% } %>
+<datalist id="svc-groups"><% for (const g of [...new Set(services.map((x) => x.menu_group).filter(Boolean))]) { %><option value="<%= g %>"><% } %></datalist>
 <%- include('../partials/bottom') %>

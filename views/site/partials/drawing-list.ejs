@@ -1,0 +1,17 @@
+<div class="dlist">
+  <% for (const d of drawings) { %>
+    <% if (d.file) { %>
+      <a class="dcard" id="<%= d.slug %>" href="/drawings/<%= d.slug %>" target="_blank" rel="noopener" data-reveal>
+        <span class="dcard__ic"><%- include('icon', { name: 'file' }) %><b>PDF</b></span>
+        <span class="dcard__body"><b><%= d.title %></b><small><%= u.fileSize(d.size) %> · Opens in a new tab</small></span>
+        <span class="arrow" aria-hidden="true"><%- include('icon', { name: 'arrow-ur' }) %></span>
+      </a>
+    <% } else { %>
+      <a class="dcard dcard--request" id="<%= d.slug %>" href="/contact?sample=<%= d.slug %>#enquiry" data-reveal>
+        <span class="dcard__ic"><%- include('icon', { name: 'file' }) %><b>PDF</b></span>
+        <span class="dcard__body"><b><%= d.title %></b><small>Available on request</small></span>
+        <span class="arrow" aria-hidden="true"><%- include('icon', { name: 'send' }) %></span>
+      </a>
+    <% } %>
+  <% } %>
+</div>

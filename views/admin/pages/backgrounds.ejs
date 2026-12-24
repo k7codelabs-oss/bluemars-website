@@ -1,0 +1,28 @@
+<%- include('../partials/top') %>
+<p class="muted">Photos shown behind the top of each page. The <b>home page</b> cycles through all of its images as a slideshow; other pages use their first image.
+  Pages without uploads show a built-in blueprint drawing. Wide landscape photos work best (at least 2000 px wide); they are optimised automatically.</p>
+<% for (const p of pages) { %>
+  <section class="panel pad" id="bg-<%= p.key %>">
+    <h3><%= p.label %> <small class="muted"><%= p.images.length ? `${p.images.length} image(s)` : 'built-in drawing' %></small></h3>
+    <% if (p.images.length) { %>
+      <div class="imggrid">
+        <% for (const b of p.images) { %>
+          <figure>
+            <img src="/uploads/backgrounds/<%= b.file_sm %>" alt="" loading="lazy" width="240" height="160">
+            <figcaption>
+              <span class="muted"><%= b.width %>×<%= b.height %></span>
+              <form method="post" action="/admin/backgrounds/<%= b.id %>/delete" data-confirm="Remove this background image?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="linkbtn danger">Remove</button></form>
+            </figcaption>
+          </figure>
+        <% } %>
+      </div>
+    <% } %>
+    <form class="bgupload" method="post" action="/admin/backgrounds/upload" enctype="multipart/form-data">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="page" value="<%= p.key %>">
+      <input type="file" name="images" <%= p.key === 'home' ? 'multiple' : '' %> accept="image/jpeg,image/png,image/webp,image/avif" required>
+      <button class="btn btn--primary" type="submit"><%= p.key === 'home' ? 'Add images' : (p.images.length ? 'Add image' : 'Upload image') %></button>
+    </form>
+  </section>
+<% } %>
+<%- include('../partials/bottom') %>

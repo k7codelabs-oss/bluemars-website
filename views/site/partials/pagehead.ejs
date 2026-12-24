@@ -1,4 +1,5 @@
 <section class="phead">
+  <%- include('slides', { page: typeof bg !== 'undefined' ? bg : '' }) %>
   <div class="bgfx" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="crumbs rise" aria-label="Breadcrumb"><a href="/">Home</a><% for (const c of (typeof crumbs !== 'undefined' ? crumbs : [])) { %><span>/</span><a href="<%= c[0] %>"><%= c[1] %></a><% } %><span>/</span><b><%= typeof crumb !== 'undefined' ? crumb : heading.replace(/\*/g, '') %></b></nav>

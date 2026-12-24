@@ -1,6 +1,6 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
-<%- include('../partials/pagehead', { heading: job.title, crumbs: [['/careers', 'Careers']], sub: [job.department, job.location, job.type].filter(Boolean).join(' · ') }) %>
+<%- include('../partials/pagehead', { bg: 'careers', heading: job.title, crumbs: [['/careers', 'Careers']], sub: [job.department, job.location, job.type].filter(Boolean).join(' · ') }) %>
 
 <section class="section section--tight">
   <div class="wrap detail">
@@ -27,7 +27,7 @@
             </div>
             <div class="form__row">
               <label class="field"><span>Phone</span><input type="tel" name="phone" maxlength="25" autocomplete="tel" value="<%= values.phone || '' %>"></label>
-              <label class="field"><span>Experience</span><input name="experience" maxlength="60" placeholder="e.g. 4 years in SDS/2" value="<%= values.experience || '' %>"></label>
+              <label class="field"><span>Experience</span><input name="experience" maxlength="60" placeholder="e.g. 4 years in SDS/2 or Tekla" value="<%= values.experience || '' %>"></label>
             </div>
             <label class="field"><span>Cover letter <small>(optional)</small></span><textarea name="cover_letter" rows="5" maxlength="5000"><%= values.cover_letter || '' %></textarea></label>
             <label class="field"><span>Resume * <small>PDF, DOC or DOCX · max 5 MB</small></span>

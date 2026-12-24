@@ -1,21 +1,31 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
-<%- include('../partials/pagehead', { crumb: 'Projects', heading: 'Our *work*', sub: 'A selection of detailing samples and projects modelled by our team.' }) %>
+<%- include('../partials/pagehead', { bg: 'projects', crumb: category || 'Projects', crumbs: category ? [['/projects', 'Projects']] : [], heading: category ? `${category} *projects*` : 'Our *work*', sub: 'A selection of detailing samples and projects modelled by our team.' }) %>
 
 <section class="section section--tight">
   <div class="wrap">
-    <% if (categories.length > 1) { %>
-      <nav class="filters" aria-label="Filter by category" data-reveal>
-        <a href="/projects" class="<%= !category ? 'is-active' : '' %>">All</a>
-        <% for (const c of categories) { %><a href="/projects?category=<%= encodeURIComponent(c.category) %>" class="<%= category === c.category ? 'is-active' : '' %>"><%= c.category %><small><%= c.n %></small></a><% } %>
-      </nav>
-    <% } %>
+    <nav class="filters" aria-label="Filter by sector" data-reveal>
+      <a href="/projects" class="<%= !category ? 'is-active' : '' %>" <%- !category ? 'aria-current="page"' : '' %>>All</a>
+      <% for (const c of categories) { %><a href="/projects?category=<%= encodeURIComponent(c.category) %>" class="<%= category === c.category ? 'is-active' : '' %>" <%- category === c.category ? 'aria-current="page"' : '' %>><%= c.category %><small><%= c.n %></small></a><% } %>
+    </nav>
     <% if (projects.length) { %>
       <div class="grid grid--3"><% for (const p of projects) { %><%- include('../partials/project-card', { p }) %><% } %></div>
     <% } else { %>
-      <div class="empty"><h3>No projects to show yet</h3><p>We're adding our latest work. In the meantime, tell us about yours.</p><a class="btn btn--primary" href="/contact#enquiry">Start a project</a></div>
+      <div class="empty"><h3>No <%= category ? category.toLowerCase() + ' ' : '' %>projects to show yet</h3><p>We're adding our latest work. In the meantime, tell us about yours.</p><a class="btn btn--primary" href="/contact#enquiry">Start a project</a></div>
     <% } %>
   </div>
 </section>
+
+<% if (drawings.length) { %>
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div><span class="kicker">Sample drawings</span><h2>See the quality <em>on paper.</em></h2></div>
+      <a class="link" href="/drawings">All sample drawings <%- include('../partials/icon', { name: 'arrow' }) %></a>
+    </div>
+    <%- include('../partials/drawing-list', { drawings }) %>
+  </div>
+</section>
+<% } %>
 
 <%- include('../partials/footer') %>

@@ -2,11 +2,12 @@
 <%- include('../partials/header') %>
 
 <section class="hero">
+  <%- include('../partials/slides', { page: 'home' }) %>
   <div class="bgfx" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero__in">
       <div>
-        <span class="eyebrow rise"><i></i><%= site.tagline %> · <%= site.stat_3_value %></span>
+        <span class="eyebrow rise"><i></i><%= site.tagline %></span>
         <h1 class="rise" data-d="1"><%- u.accent(site.hero_title) %></h1>
         <p class="lead rise" data-d="2"><%= site.hero_text %></p>
         <div class="hero__ctas rise" data-d="3">
@@ -14,22 +15,25 @@
           <a class="btn btn--ghost" href="/projects">View our work</a>
         </div>
         <ul class="chips rise" data-d="4">
-          <% for (const c of ['Erection & fabrication drawings', 'NC1 · DXF · KSS', '3D BIM models']) { %><li><%- include('../partials/icon', { name: 'check' }) %><%= c %></li><% } %>
+          <% for (const c of ['Erection & fabrication drawings', 'Connection design', '3D BIM models']) { %><li><%- include('../partials/icon', { name: 'check' }) %><%= c %></li><% } %>
         </ul>
       </div>
       <div class="model rise" data-d="2">
         <%- include('../partials/hero-model') %>
-        <div class="tag tag--1"><span class="tag__ic"><%- include('../partials/icon', { name: 'file' }) %></span><span><b>Shop drawings</b><small>Checked &amp; issued</small></span></div>
-        <div class="tag tag--2"><span class="tag__ic tag__ic--red"><%- include('../partials/icon', { name: 'gear' }) %></span><span><b>NC1 · DXF · KSS</b><small>CNC-ready files</small></span></div>
+        <% if (navDrawings.length) { %>
+          <details class="tag tag--1 tag--menu" data-menu>
+            <summary><span class="tag__ic"><%- include('../partials/icon', { name: 'file' }) %></span><span><b>Sample drawings</b><small>Open a PDF sample</small></span><%- include('../partials/icon', { name: 'chev', cls: 'tag__chev' }) %></summary>
+            <ul class="tag__menu">
+              <% for (const d of navDrawings) { %><li><a href="/drawings/<%= d.slug %>" <%- d.file ? 'target="_blank" rel="noopener"' : '' %>><%- include('../partials/icon', { name: 'file' }) %><%= d.title %><small><%= d.file ? 'PDF' : 'On request' %></small></a></li><% } %>
+              <li><a class="tag__all" href="/drawings">All sample drawings <%- include('../partials/icon', { name: 'arrow' }) %></a></li>
+            </ul>
+          </details>
+        <% } %>
         <div class="tag tag--3"><span class="tag__ic tag__ic--green"><%- include('../partials/icon', { name: 'check' }) %></span><span><b><%= site.stat_1_value %> tons</b><small>Project range</small></span></div>
       </div>
     </div>
 
-    <div class="stats" data-reveal>
-      <% for (const i of [1, 2, 3, 4]) { const val = site['stat_' + i + '_value']; %>
-        <div class="stat"><b <%- u.isCountable(val) ? `data-count="${u.esc(val)}"` : '' %>><%= u.isCountable(val) ? u.formatNumber(val) : val %></b><span><%= site['stat_' + i + '_label'] %></span></div>
-      <% } %>
-    </div>
+    <%- include('../partials/stats') %>
   </div>
 </section>
 
@@ -46,7 +50,7 @@
   <div class="wrap">
     <div class="head" data-reveal>
       <div><span class="kicker">What we do</span><h2>Everything your shop needs, <em>from one model.</em></h2></div>
-      <p>From the first anchor bolt plan to the last CNC file, every deliverable comes from one accurate SDS/2 model.</p>
+      <p>From the first anchor bolt plan to the final take-off, every deliverable comes from one accurate model in SDS/2 or Tekla.</p>
     </div>
     <div class="grid grid--3">
       <% services.forEach((s, i) => { %>
@@ -90,7 +94,7 @@
         <li>Highly experienced team</li>
         <li>Support around the clock</li>
         <li>Projects from 50 to 1000 tons</li>
-        <li>Detailed in SDS/2</li>
+        <li>Detailed in SDS/2 and Tekla</li>
       </ul>
       <a class="btn btn--ghost" href="/about">More about us <%- include('../partials/icon', { name: 'arrow' }) %></a>
     </div>
@@ -104,7 +108,7 @@
       <div><span class="kicker">Selected work</span><h2>Recent detailing <em>samples</em></h2></div>
       <a class="link" href="/projects">View all projects <%- include('../partials/icon', { name: 'arrow' }) %></a>
     </div>
-    <div class="grid grid--3">
+    <div class="grid grid--3 grid--scroll">
       <% for (const p of projects) { %><%- include('../partials/project-card', { p }) %><% } %>
     </div>
   </div>
@@ -120,9 +124,9 @@
     </div>
     <ol class="steps">
       <li class="step" data-reveal><span class="step__n">01</span><h3>Send your drawings</h3><p>Email contract drawings and specs. We review the scope and reply with a quote.</p></li>
-      <li class="step" data-reveal><span class="step__n">02</span><h3>Model in SDS/2</h3><p>We build the 3D model, raise RFIs early and resolve every connection.</p></li>
+      <li class="step" data-reveal><span class="step__n">02</span><h3>Model in SDS/2 or Tekla</h3><p>We build the 3D model, raise RFIs early and resolve every connection.</p></li>
       <li class="step" data-reveal><span class="step__n">03</span><h3>Check &amp; submit</h3><p>Every drawing is checked before it is issued for approval, and revisions are turned around fast.</p></li>
-      <li class="step" data-reveal><span class="step__n">04</span><h3>Release for fabrication</h3><p>Shop drawings plus NC1, DXF and KSS files, ready for your shop floor.</p></li>
+      <li class="step" data-reveal><span class="step__n">04</span><h3>Release for fabrication</h3><p>Approved shop and erection drawings, ready for your shop floor and field crew.</p></li>
     </ol>
   </div>
 </section>

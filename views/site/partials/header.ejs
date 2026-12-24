@@ -1,25 +1,107 @@
 <div class="splash" aria-hidden="true">
   <div class="splash__inner">
-    <img class="splash__logo" src="/img/logo.png" width="653" height="329" alt="">
+    <img class="splash__logo logo--light" src="/img/logo.png" width="653" height="329" alt="">
+    <img class="splash__logo logo--dark" src="/img/logo-light.png" width="653" height="329" alt="">
     <div class="splash__bar"></div>
   </div>
 </div>
-<% const links = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/projects', 'Projects'], ['/careers', 'Careers'], ['/contact', 'Contact']];
-   const isActive = (href) => href === '/' ? path === '/' : path.startsWith(href); %>
+<% const isActive = (href) => href === '/' ? path === '/' : path.startsWith(href);
+   const brand = u.brandName(site.company_name), [brandFirst, ...brandRest] = brand.main.split(' ');
+   const steel = navGroups.filter((g) => g.name), more = navGroups.filter((g) => !g.name).flatMap((g) => g.items);
+   const svcLabel = (s) => s.menu_label || s.title;
+   const projActive = isActive('/projects') || isActive('/drawings'); %>
 <header class="header" data-header>
   <div class="wrap header__in">
     <a class="brand" href="/" aria-label="<%= site.company_name %>: home">
-      <img src="/img/logo.png" width="653" height="329" alt="<%= site.company_name %>">
+      <img class="brand__logo brand__logo--light" src="/img/logo.png" width="653" height="329" alt="">
+      <img class="brand__logo brand__logo--dark" src="/img/logo-light.png" width="653" height="329" alt="" loading="lazy">
+      <span class="brand__name"><b><span><%= brandFirst %></span><%= brandRest.length ? ' ' + brandRest.join(' ') : '' %></b><% if (brand.sub) { %><small><%= brand.sub %></small><% } %></span>
     </a>
     <nav class="nav" aria-label="Main">
-      <% for (const [href, label] of links) { %><a href="<%= href %>" class="<%= isActive(href) ? 'is-active' : '' %>" <%- isActive(href) ? 'aria-current="page"' : '' %>><%= label %></a><% } %>
+      <a href="/" class="nav__link<%= isActive('/') ? ' is-active' : '' %>" <%- isActive('/') ? 'aria-current="page"' : '' %>>Home</a>
+      <a href="/about" class="nav__link<%= isActive('/about') ? ' is-active' : '' %>" <%- isActive('/about') ? 'aria-current="page"' : '' %>>About</a>
+
+      <div class="dd" data-dd>
+        <a href="/services" class="nav__link<%= isActive('/services') ? ' is-active' : '' %>" <%- isActive('/services') ? 'aria-current="page"' : '' %>>Services</a>
+        <button class="dd__btn" type="button" aria-expanded="false" aria-controls="dd-services" aria-label="Show services"><%- include('icon', { name: 'chev' }) %></button>
+        <div class="dd__panel" id="dd-services">
+          <div class="dd__cols">
+            <% for (const g of steel) { %>
+              <div class="dd__col">
+                <a class="dd__head" href="/services#group-<%= u.slug(g.name) %>"><%= g.name %></a>
+                <% for (const s of g.items) { %><a class="dd__item" href="/services#service-<%= s.id %>"><span class="dd__ic"><%- include('icon', { name: s.icon }) %></span><%= svcLabel(s) %></a><% } %>
+              </div>
+            <% } %>
+            <% if (more.length) { %>
+              <div class="dd__col">
+                <span class="dd__head"><%= steel.length ? 'More services' : 'Services' %></span>
+                <% for (const s of more) { %><a class="dd__item" href="/services#service-<%= s.id %>"><span class="dd__ic"><%- include('icon', { name: s.icon }) %></span><%= svcLabel(s) %></a><% } %>
+              </div>
+            <% } %>
+          </div>
+          <a class="dd__all" href="/services">All services <%- include('icon', { name: 'arrow' }) %></a>
+        </div>
+      </div>
+
+      <div class="dd" data-dd>
+        <a href="/projects" class="nav__link<%= projActive ? ' is-active' : '' %>" <%- projActive ? 'aria-current="page"' : '' %>>Projects</a>
+        <button class="dd__btn" type="button" aria-expanded="false" aria-controls="dd-projects" aria-label="Show projects"><%- include('icon', { name: 'chev' }) %></button>
+        <div class="dd__panel dd__panel--wide" id="dd-projects">
+          <div class="dd__cols">
+            <div class="dd__col">
+              <span class="dd__head">By sector</span>
+              <% for (const c of projectCategories) { %><a class="dd__item" href="/projects?category=<%= encodeURIComponent(c) %>"><span class="dd__ic"><%- include('icon', { name: c === 'Industrial' ? 'crane' : c === 'Commercial' ? 'layers' : 'cube' }) %></span><%= c %></a><% } %>
+            </div>
+            <% if (navDrawings.length) { %>
+              <div class="dd__col">
+                <a class="dd__head" href="/drawings">Sample drawings <small>PDF</small></a>
+                <% for (const d of navDrawings) { %><a class="dd__item dd__item--sm" href="/drawings/<%= d.slug %>" <%- d.file ? 'target="_blank" rel="noopener"' : '' %>><span class="dd__ic"><%- include('icon', { name: 'file' }) %></span><%= d.title %></a><% } %>
+              </div>
+            <% } %>
+          </div>
+          <a class="dd__all" href="/projects">All projects <%- include('icon', { name: 'arrow' }) %></a>
+        </div>
+      </div>
+
+      <a href="/careers" class="nav__link<%= isActive('/careers') ? ' is-active' : '' %>" <%- isActive('/careers') ? 'aria-current="page"' : '' %>>Careers</a>
+      <a href="/contact" class="nav__link<%= isActive('/contact') ? ' is-active' : '' %>" <%- isActive('/contact') ? 'aria-current="page"' : '' %>>Contact</a>
     </nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Light / dark mode">
+      <%- include('icon', { name: 'sun', cls: 'theme__sun' }) %><%- include('icon', { name: 'moon', cls: 'theme__moon' }) %>
+    </button>
     <a class="btn btn--primary btn--sm header__cta" href="/contact#enquiry">Get a quote <%- include('icon', { name: 'arrow' }) %></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu" data-burger><span></span><span></span></button>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile">
-    <% for (const [href, label] of links) { %><a href="<%= href %>" class="<%= isActive(href) ? 'is-active' : '' %>"><%= label %></a><% } %>
-    <a class="btn btn--primary" href="/contact#enquiry">Get a quote <%- include('icon', { name: 'arrow' }) %></a>
+    <div class="mnav__in">
+      <a href="/" class="mnav__link<%= isActive('/') ? ' is-active' : '' %>">Home</a>
+      <a href="/about" class="mnav__link<%= isActive('/about') ? ' is-active' : '' %>">About</a>
+      <details class="mgroup" <%= isActive('/services') ? 'open' : '' %>>
+        <summary class="mnav__link<%= isActive('/services') ? ' is-active' : '' %>">Services <%- include('icon', { name: 'chev' }) %></summary>
+        <div class="mgroup__list">
+          <% for (const g of navGroups) { %>
+            <% if (g.name) { %><span class="mgroup__head"><%= g.name %></span><% } else if (steel.length) { %><span class="mgroup__head">More services</span><% } %>
+            <% for (const s of g.items) { %><a href="/services#service-<%= s.id %>"><%= svcLabel(s) %></a><% } %>
+          <% } %>
+          <a class="mgroup__all" href="/services">All services →</a>
+        </div>
+      </details>
+      <details class="mgroup" <%= projActive ? 'open' : '' %>>
+        <summary class="mnav__link<%= projActive ? ' is-active' : '' %>">Projects <%- include('icon', { name: 'chev' }) %></summary>
+        <div class="mgroup__list">
+          <span class="mgroup__head">By sector</span>
+          <% for (const c of projectCategories) { %><a href="/projects?category=<%= encodeURIComponent(c) %>"><%= c %></a><% } %>
+          <% if (navDrawings.length) { %>
+            <span class="mgroup__head">Sample drawings (PDF)</span>
+            <% for (const d of navDrawings) { %><a href="/drawings/<%= d.slug %>" <%- d.file ? 'target="_blank" rel="noopener"' : '' %>><%= d.title %></a><% } %>
+          <% } %>
+          <a class="mgroup__all" href="/projects">All projects →</a>
+        </div>
+      </details>
+      <a href="/careers" class="mnav__link<%= isActive('/careers') ? ' is-active' : '' %>">Careers</a>
+      <a href="/contact" class="mnav__link<%= isActive('/contact') ? ' is-active' : '' %>">Contact</a>
+      <a class="btn btn--primary" href="/contact#enquiry">Get a quote <%- include('icon', { name: 'arrow' }) %></a>
+    </div>
   </nav>
 </header>
 <main id="main">

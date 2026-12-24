@@ -5,11 +5,79 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+  const root = document.documentElement;
+
+  // Light / dark theme (boot.js has already applied the initial one)
+  const themeBtn = $('[data-theme-toggle]');
+  const themeMeta = $('meta[name="theme-color"]');
+  const syncTheme = () => {
+    const dark = root.dataset.theme === 'dark';
+    themeBtn?.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeBtn?.setAttribute('aria-pressed', String(dark));
+    themeMeta?.setAttribute('content', dark ? '#070b18' : '#ffffff');
+  };
+  const applyTheme = (theme, save) => {
+    const go = () => { root.dataset.theme = theme; syncTheme(); };
+    if (document.startViewTransition && !reduce) {
+      root.classList.add('theme-switching');
+      document.startViewTransition(go).finished.finally(() => root.classList.remove('theme-switching'));
+    } else go();
+    if (save) { try { localStorage.setItem('bm-theme', theme); } catch { /* storage disabled */ } }
+  };
+  syncTheme();
+  themeBtn?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+  // Follow the system setting until the visitor picks a theme themselves
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (e) => {
+    let saved = null;
+    try { saved = localStorage.getItem('bm-theme'); } catch { /* storage disabled */ }
+    if (!saved) applyTheme(e.matches ? 'dark' : 'light', false);
+  });
+
   // Header: glass background once the page scrolls
   const header = $('[data-header]');
   const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // Desktop dropdowns: hover/focus open them in CSS; the chevron button toggles for touch and keyboard
+  const dds = $$('[data-dd]');
+  const closeDd = (dd, keepHover) => {
+    dd.classList.remove('is-open');
+    $('.dd__btn', dd)?.setAttribute('aria-expanded', 'false');
+    if (keepHover) dd.classList.add('is-closed');
+  };
+  dds.forEach((dd) => {
+    const btn = $('.dd__btn', dd);
+    btn?.addEventListener('click', () => {
+      const open = !dd.classList.contains('is-open');
+      dds.forEach((o) => o !== dd && closeDd(o));
+      dd.classList.remove('is-closed');
+      dd.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      if (!open) dd.classList.add('is-closed');
+    });
+    dd.addEventListener('mouseleave', () => { dd.classList.remove('is-closed'); if (!dd.contains(document.activeElement)) closeDd(dd); });
+    dd.addEventListener('focusout', (e) => { if (!dd.contains(e.relatedTarget)) { closeDd(dd); dd.classList.remove('is-closed'); } });
+  });
+
+  // Hero "Sample drawings" menu (<details>): close on outside click
+  const menus = $$('details[data-menu]');
+  document.addEventListener('click', (e) => {
+    dds.forEach((dd) => { if (!dd.contains(e.target)) closeDd(dd); });
+    menus.forEach((m) => { if (m.open && !m.contains(e.target)) m.open = false; });
+  });
+
+  // Escape closes whatever is open and returns focus to its trigger
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    dds.forEach((dd) => {
+      if (dd.contains(document.activeElement) || dd.classList.contains('is-open') || dd.matches(':hover')) {
+        if (dd.contains(document.activeElement)) $('.dd__btn', dd)?.focus();
+        closeDd(dd, true);
+      }
+    });
+    menus.forEach((m) => { if (m.open) { m.open = false; $('summary', m)?.focus(); } });
+  });
 
   // Mobile menu
   const burger = $('[data-burger]'), mnav = $('#mnav');
@@ -18,12 +86,27 @@
       burger.setAttribute('aria-expanded', String(open));
       burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       mnav.classList.toggle('is-open', open);
+      header?.classList.toggle('is-menu', open);
       document.body.style.overflow = open ? 'hidden' : '';
     };
     burger.addEventListener('click', () => set(burger.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
     mnav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    window.matchMedia('(min-width: 1181px)').addEventListener?.('change', (e) => { if (e.matches) set(false); });
   }
+
+  // Background slideshow (home hero): crossfade; paused when hidden or with reduced motion
+  $$('[data-slides]').forEach((box) => {
+    const slides = $$('.slide', box);
+    if (slides.length < 2 || reduce) return;
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      slides[i].classList.remove('is-active');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('is-active');
+    }, 6500);
+  });
 
   // Scroll reveal, staggered within each row of siblings
   const reveals = $$('[data-reveal]');

@@ -1,0 +1,5 @@
+<% const list = bgSlides(page); if (list.length) { %>
+<div class="slides <%= list[0].art ? 'slides--art' : 'slides--photo' %>" aria-hidden="true" <%- list.length > 1 ? 'data-slides' : '' %>>
+  <% list.forEach((s, i) => { %><img class="slide<%= i === 0 ? ' is-active' : '' %>" src="<%= s.src %>" <% if (s.srcSm) { %>srcset="<%= s.srcSm %> 1000w, <%= s.src %> 2400w" sizes="100vw" <% } %>alt="" decoding="async" <%- i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' %>><% }) %>
+</div>
+<% } %>

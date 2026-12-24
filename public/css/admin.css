@@ -150,3 +150,9 @@ img { max-width: 100%; display: block; }
 .btn, .panel, .kpi, .login__card { letter-spacing: -.005em; }
 h1, h2, h3 { letter-spacing: -.02em; }
 .kpi b { letter-spacing: -.03em; }
+
+/* Sample drawings / backgrounds */
+.svcform h3 .pill { margin-left: 8px; vertical-align: middle; }
+.bgupload { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+.bgupload input[type=file] { flex: 1; min-width: 220px; padding: 10px; border: 1px dashed #cdd5df; border-radius: 6px; background: #fafbfc; }
+.imggrid figcaption form { display: inline; }

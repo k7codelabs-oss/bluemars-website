@@ -13,7 +13,7 @@
 <aside class="side" data-side>
   <a class="side__brand" href="/admin"><img src="/img/logo-light.png" width="653" height="329" alt="<%= site.company_name %>"></a>
   <nav>
-    <% const nav = [['/admin', 'Dashboard', 'grid'], ['/admin/projects', 'Projects', 'cube'], ['/admin/jobs', 'Jobs', 'users'], ['/admin/enquiries', 'Enquiries', 'mail', counts.enquiries], ['/admin/applications', 'Applications', 'blueprint', counts.applications], ['/admin/services', 'Services', 'layers'], ['/admin/settings', 'Site settings', 'gear'], ['/admin/account', 'My account', 'lock']]; %>
+    <% const nav = [['/admin', 'Dashboard', 'grid'], ['/admin/projects', 'Projects', 'cube'], ['/admin/jobs', 'Jobs', 'users'], ['/admin/enquiries', 'Enquiries', 'mail', counts.enquiries], ['/admin/applications', 'Applications', 'blueprint', counts.applications], ['/admin/services', 'Services', 'layers'], ['/admin/drawings', 'Sample drawings', 'file'], ['/admin/backgrounds', 'Page backgrounds', 'image'], ['/admin/settings', 'Site settings', 'gear'], ['/admin/account', 'My account', 'lock']]; %>
     <% for (const [href, label, ic, badge] of nav) { const active = href === '/admin' ? (path === '/admin' || path === '/admin/') : path.startsWith(href); %>
       <a href="<%= href %>" class="<%= active ? 'is-active' : '' %>"><svg class="icon" aria-hidden="true"><use href="/img/icons.svg?v=<%= v %>#<%= ic %>"></use></svg><%= label %><% if (badge) { %><b class="badge"><%= badge %></b><% } %></a>
     <% } %>

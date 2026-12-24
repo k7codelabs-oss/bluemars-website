@@ -16,7 +16,7 @@ before(async () => {
 });
 after(() => t.stop());
 
-const enquiry = (o = {}) => ({ name: 'Jane Fabricator', email: 'jane@example.com', phone: '+1 555 010 2030', company: 'Acme Steel', service: '3D Models for BIM', message: 'We need detailing for a 400 ton warehouse.', ...o });
+const enquiry = (o = {}) => ({ name: 'Jane Fabricator', email: 'jane@example.com', phone: '+1 555 010 2030', company: 'Acme Steel', service: 'BIM Services', message: 'We need detailing for a 400 ton warehouse.', ...o });
 
 test('enquiry: valid submission is stored and redirects to thank-you', async () => {
   const c = t.client();

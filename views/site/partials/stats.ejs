@@ -1,0 +1,12 @@
+<div class="stats" data-reveal>
+  <% for (const i of [1, 2, 3, 4]) { const val = site['stat_' + i + '_value'], sw = u.software(val); %>
+    <div class="stat">
+      <% if (sw) { %>
+        <span class="stat__logos" role="img" aria-label="<%= sw.map((s) => s.name).join(' and ') %>"><% for (const s of sw) { %><img src="<%= s.logo %>?v=<%= v %>" alt="" width="112" height="56" loading="lazy"><% } %></span>
+      <% } else { %>
+        <b <%- u.isCountable(val) ? `data-count="${u.esc(val)}"` : '' %>><%= u.isCountable(val) ? u.formatNumber(val) : val %></b>
+      <% } %>
+      <span class="stat__label"><%= site['stat_' + i + '_label'] %></span>
+    </div>
+  <% } %>
+</div>

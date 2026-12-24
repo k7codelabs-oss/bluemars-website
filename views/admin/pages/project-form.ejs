@@ -7,8 +7,7 @@
     <section class="panel pad">
       <label>Project title *<input name="title" required maxlength="160" value="<%= project.title || '' %>"></label>
       <div class="row">
-        <label>Category / sector<input name="category" maxlength="80" list="cats" value="<%= project.category || '' %>" placeholder="e.g. Industrial"></label>
-        <datalist id="cats"><% for (const c of categories) { %><option value="<%= c %>"><% } %></datalist>
+        <label>Sector <small>(Projects menu)</small><select name="category"><% for (const c of categories) { %><option <%= (project.category || 'Industrial') === c ? 'selected' : '' %>><%= c %></option><% } %></select></label>
         <label>Client<input name="client" maxlength="120" value="<%= project.client || '' %>"></label>
       </div>
       <div class="row">

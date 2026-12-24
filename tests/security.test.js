@@ -158,7 +158,7 @@ test('SQL injection attempts are treated as plain text', async () => {
   }
   const res = await t.client().get('/projects?category=' + encodeURIComponent("' OR '1'='1"));
   assert.equal(res.status, 200);
-  assert.equal((res.text_.match(/class="pcard"/g) || []).length, 0);
+  assert.equal((res.text_.match(/class="pcard"/g) || []).length, 6, 'unknown category is ignored, not run as SQL');
   assert.equal((await admin.get('/admin/enquiries')).status, 200, 'tables intact');
 });
 

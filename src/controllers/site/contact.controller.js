@@ -1,12 +1,18 @@
 'use strict';
 const Enquiry = require('../../models/enquiry.model');
 const Setting = require('../../models/setting.model');
+const Drawing = require('../../models/drawing.model');
 const mail = require('../../services/mail.service');
 const { str, line, isEmail, isPhone } = require('../../utils/validate');
 
 const render = (res, extra) => res.render('site/pages/contact', { title: 'Contact Us', errors: [], values: {}, sent: false, ...extra });
 
-exports.show = (req, res) => render(res, { values: { service: str(req.query.service, 120) }, sent: req.query.sent === '1' });
+exports.show = (req, res) => {
+  // ?sample=<slug> pre-fills a request for a sample drawing set that has no PDF online yet.
+  const sample = req.query.sample ? Drawing.findPublishedBySlug(str(req.query.sample, 80)) : null;
+  const message = sample ? `Please send me your "${sample.title}" sample drawings.` : '';
+  render(res, { values: { service: str(req.query.service, 120), message }, sent: req.query.sent === '1' });
+};
 
 exports.submit = (req, res) => {
   const done = () => res.redirect(303, '/contact?sent=1#enquiry');

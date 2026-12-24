@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Nightly backup: consistent SQLite snapshot + uploads + resumes, keeps 14 days.
+# Nightly backup: consistent SQLite snapshot + uploads + private files (resumes, sample PDFs), keeps 14 days.
 # Install: sudo cp deploy/backup.sh /usr/local/bin/bluemars-backup && sudo chmod +x /usr/local/bin/bluemars-backup
 # Cron:    echo "30 2 * * * bluemars /usr/local/bin/bluemars-backup" | sudo tee /etc/cron.d/bluemars-backup
 set -euo pipefail

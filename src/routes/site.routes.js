@@ -7,6 +7,7 @@ const page = require('../controllers/site/page.controller');
 const project = require('../controllers/site/project.controller');
 const career = require('../controllers/site/career.controller');
 const contact = require('../controllers/site/contact.controller');
+const drawing = require('../controllers/site/drawing.controller');
 
 const router = Router();
 
@@ -16,6 +17,9 @@ router.get('/services', page.services);
 
 router.get('/projects', project.index);
 router.get('/projects/:slug', project.show);
+
+router.get('/drawings', drawing.index);
+router.get('/drawings/:slug', drawing.show);
 
 router.get('/careers', career.index);
 router.get('/careers/:slug', career.show);

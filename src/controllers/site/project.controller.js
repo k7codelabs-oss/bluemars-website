@@ -1,14 +1,18 @@
 'use strict';
 const Project = require('../../models/project.model');
-const { str } = require('../../utils/validate');
+const Drawing = require('../../models/drawing.model');
+const { PROJECT_CATEGORIES } = require('../../database/content');
+const { oneOf } = require('../../utils/validate');
 
 exports.index = (req, res) => {
-  const category = str(req.query.category, 80);
+  const category = oneOf(req.query.category, PROJECT_CATEGORIES);
+  const counts = Object.fromEntries(Project.publishedCategories().map((c) => [c.category, c.n]));
   res.render('site/pages/projects', {
-    title: 'Projects',
+    title: category ? `${category} Projects` : 'Projects',
     category,
-    categories: Project.publishedCategories(),
+    categories: PROJECT_CATEGORIES.map((c) => ({ category: c, n: counts[c] || 0 })),
     projects: Project.listPublished(category),
+    drawings: Drawing.listPublished(),
   });
 };
 

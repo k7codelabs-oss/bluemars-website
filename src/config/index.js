@@ -12,12 +12,14 @@ const paths = {
   public: path.join(ROOT, 'public'),
   uploads: UPLOADS_DIR,
   projectImages: path.join(UPLOADS_DIR, 'projects'),
+  backgrounds: path.join(UPLOADS_DIR, 'backgrounds'),
   storage: STORAGE_DIR,
   database: path.join(STORAGE_DIR, 'database', 'app.db'),
   resumes: path.join(STORAGE_DIR, 'private', 'resumes'),
+  drawings: path.join(STORAGE_DIR, 'private', 'drawings'), // sample PDFs: streamed by /drawings/:slug, backed up with resumes
   secretKey: path.join(STORAGE_DIR, 'secret.key'),
 };
-for (const dir of [path.dirname(paths.database), paths.resumes, paths.projectImages]) fs.mkdirSync(dir, { recursive: true });
+for (const dir of [path.dirname(paths.database), paths.resumes, paths.drawings, paths.projectImages, paths.backgrounds]) fs.mkdirSync(dir, { recursive: true });
 
 const isProd = process.env.NODE_ENV === 'production';
 

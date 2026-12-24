@@ -1,6 +1,6 @@
 <%- include('../partials/head', { description: site.about_short }) %>
 <%- include('../partials/header') %>
-<%- include('../partials/pagehead', { crumb: 'About', heading: 'Detailing steel *with precision.*', sub: site.about_short }) %>
+<%- include('../partials/pagehead', { bg: 'about', crumb: 'About', heading: 'Detailing steel *with precision.*', sub: site.about_short }) %>
 
 <section class="section section--tight">
   <div class="wrap split">
@@ -22,11 +22,7 @@
       <article class="card" data-reveal><div class="card__ic"><%- include('../partials/icon', { name: 'target' }) %></div><h3>Our mission</h3><p><%= site.mission %></p></article>
       <article class="card" data-reveal><div class="card__ic"><%- include('../partials/icon', { name: 'eye' }) %></div><h3>Our vision</h3><p><%= site.vision %></p></article>
     </div>
-    <div class="stats" data-reveal>
-      <% for (const i of [1, 2, 3, 4]) { const val = site['stat_' + i + '_value']; %>
-        <div class="stat"><b <%- u.isCountable(val) ? `data-count="${u.esc(val)}"` : '' %>><%= u.isCountable(val) ? u.formatNumber(val) : val %></b><span><%= site['stat_' + i + '_label'] %></span></div>
-      <% } %>
-    </div>
+    <%- include('../partials/stats') %>
   </div>
 </section>
 
@@ -34,7 +30,7 @@
   <div class="wrap">
     <div class="head head--center" data-reveal><span class="kicker">Our strengths</span><h2>Why fabricators <em>work with us</em></h2></div>
     <div class="grid grid--3">
-      <% for (const [ic, t, d] of [['shield', 'Error-free drawings', 'Every member and connection is checked before drawings are issued.'], ['clock', 'Always on schedule', 'We plan around your deadlines and deliver submittals on time.'], ['users', 'Support 24×7', 'Reach our team whenever you need answers, across time zones.'], ['cube', 'Model-based workflow', 'One SDS/2 model drives drawings, CNC files and BIM exports.'], ['gear', 'Shop-ready output', 'NC1, DXF and KSS files straight from the model to your machines.'], ['layers', 'Any building type', 'Residential, commercial, institutional and industrial structures.']]) { %>
+      <% for (const [ic, t, d] of [['shield', 'Error-free drawings', 'Every member and connection is checked before drawings are issued.'], ['clock', 'Always on schedule', 'We plan around your deadlines and deliver submittals on time.'], ['users', 'Support 24×7', 'Reach our team whenever you need answers, across time zones.'], ['cube', 'Model-based workflow', 'One SDS/2 or Tekla model drives drawings, take-offs and BIM exports.'], ['bolt', 'Connection design', 'Connections designed and checked so steel fits the first time.'], ['layers', 'Any building type', 'Residential, commercial, institutional and industrial structures.']]) { %>
         <article class="card" data-reveal><div class="card__ic"><%- include('../partials/icon', { name: ic }) %></div><h3><%= t %></h3><p><%= d %></p></article>
       <% } %>
     </div>

@@ -1,11 +1,11 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
-<%- include('../partials/pagehead', { crumb: 'Careers', heading: 'Build your career *in steel.*', sub: 'Join a focused team of detailers and checkers who take pride in getting every detail right.' }) %>
+<%- include('../partials/pagehead', { bg: 'careers', crumb: 'Careers', heading: 'Build your career *in steel.*', sub: 'Join a focused team of detailers and checkers who take pride in getting every detail right.' }) %>
 
 <section class="section section--tight">
   <div class="wrap">
     <div class="grid grid--3">
-      <% for (const [ic, t, d] of [['cube', 'Real projects', 'Detail hospitals, stadiums, industrial plants and more, from day one.'], ['users', 'Learn from experts', 'Grow alongside experienced detailers and checkers in SDS/2.'], ['sparkle', 'Room to grow', 'Clear paths from modeller to checker to project lead.']]) { %>
+      <% for (const [ic, t, d] of [['cube', 'Real projects', 'Detail hospitals, stadiums, industrial plants and more, from day one.'], ['users', 'Learn from experts', 'Grow alongside experienced detailers and checkers in SDS/2 and Tekla.'], ['sparkle', 'Room to grow', 'Clear paths from modeller to checker to project lead.']]) { %>
         <article class="card" data-reveal><div class="card__ic"><%- include('../partials/icon', { name: ic }) %></div><h3><%= t %></h3><p><%= d %></p></article>
       <% } %>
     </div>

@@ -16,7 +16,21 @@ const resume = multer({
   limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 20, fieldSize: 20 * 1024 },
 });
 
+// Admin only. The PDF is checked by its signature in services/drawing.service.js.
+const drawing = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 25 * 1024 * 1024, files: 1, fields: 20, fieldSize: 20 * 1024 },
+});
+
+const backgrounds = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 15 * 1024 * 1024, files: 10, fields: 10, fieldSize: 20 * 1024 },
+  fileFilter: (req, file, cb) => cb(null, IMAGE_TYPES.has(file.mimetype)),
+});
+
 module.exports = {
   projectImages: images.array('images', 20),
   resume: resume.single('resume'),
+  drawing: drawing.single('pdf'),
+  backgrounds: backgrounds.array('images', 10),
 };

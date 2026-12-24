@@ -9,7 +9,7 @@ after(() => t.stop());
 
 test('every public page renders', async () => {
   const c = t.client();
-  for (const url of ['/', '/about', '/services', '/projects', '/careers', '/contact']) {
+  for (const url of ['/', '/about', '/services', '/projects', '/drawings', '/careers', '/contact']) {
     const res = await c.get(url);
     assert.equal(res.status, 200, url);
     assert.match(res.headers.get('content-type'), /text\/html/);
@@ -20,20 +20,30 @@ test('every public page renders', async () => {
 
 test('home page shows real company content and seeded samples', async () => {
   const { text_: html } = await t.client().get('/');
-  for (const s of ['Erection &amp; Fabrication Drawings', 'NC1, DXF &amp; KSS Files', '3D Models for BIM', 'steel@bluemarsengg.com', 'SDS/2', 'Hospitals']) {
+  for (const s of ['Structural Steel Detailing', 'Misc Steel Detailing', 'BIM Services', 'Material Take-Off', 'Connection Design', 'steel@bluemarsengg.com', 'SDS/2', 'Tekla', 'Hospitals']) {
     assert.ok(html.includes(s), `home includes ${s}`);
   }
   assert.equal((html.match(/class="pcard"/g) || []).length, 6, 'six featured samples');
   assert.match(html, /class="splash"/, 'splash markup present');
   assert.match(html, /<em>drawn right<\/em>/, 'accent heading rendered');
+  assert.ok(!/NC1|DXF|KSS/.test(html), 'NC1 / DXF / KSS removed');
+  assert.ok(!html.includes('Steel Detailing Company · SDS/2'), 'eyebrow no longer names SDS/2');
+  assert.match(html, /class="stat__logos" role="img" aria-label="SDS\/2 and Tekla"/, 'software shown as logos');
+  assert.match(html, /<details class="tag tag--1 tag--menu" data-menu>/, 'sample drawings menu in the hero');
+  assert.match(html, /class="brand__name"><b><span>Blue<\/span> Mars<\/b><small>Private Limited<\/small>/, 'company name beside the logo');
 });
 
 test('project listing, category filter and detail page', async () => {
   const c = t.client();
   const all = await c.get('/projects');
   assert.equal((all.text_.match(/class="pcard"/g) || []).length, 6);
-  const filtered = await c.get('/projects?category=' + encodeURIComponent('Connection Details'));
-  assert.equal((filtered.text_.match(/class="pcard"/g) || []).length, 3);
+  const counts = { Industrial: 3, Commercial: 2, Other: 1 };
+  for (const [cat, n] of Object.entries(counts)) {
+    const filtered = await c.get('/projects?category=' + cat);
+    assert.equal((filtered.text_.match(/class="pcard"/g) || []).length, n, cat);
+    assert.match(filtered.text_, new RegExp(`<h1[^>]*>${cat} <em>projects</em>`), `${cat} heading`);
+    assert.match(filtered.text_, new RegExp(`href="/projects\\?category=${cat}" class="is-active" aria-current="page"`), `${cat} filter marked current`);
+  }
   const detail = await c.get('/projects/multi-level-steel-frame');
   assert.equal(detail.status, 200);
   assert.match(detail.text_, /data-gallery-main/);
@@ -83,6 +93,7 @@ test('responses are compressed when the client accepts gzip', async () => {
 });
 
 test('contact form pre-selects a service from the query string', async () => {
-  const { text_: html } = await t.client().get('/contact?service=' + encodeURIComponent('3D Models for BIM'));
-  assert.match(html, /<option selected>3D Models for BIM<\/option>/);
+  const { text_: html } = await t.client().get('/contact?service=' + encodeURIComponent('BIM Services'));
+  assert.match(html, /<option selected>BIM Services<\/option>/);
+  for (const s of ['Structural Steel Detailing', 'Misc Steel Detailing', 'Main + Misc Steel Detailing', 'Material Take-Off', 'Connection Design']) assert.ok(html.includes(`<option >${s}</option>`), `contact offers ${s}`);
 });

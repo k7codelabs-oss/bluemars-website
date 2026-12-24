@@ -14,10 +14,11 @@
     <label>Hero heading <small>(wrap words in *asterisks* for the blue italic accent)</small><input name="hero_title" maxlength="160" value="<%= s.hero_title %>"></label>
     <label>Sectors marquee <small>(comma-separated)</small><textarea name="sectors" rows="2"><%= s.sectors %></textarea></label>
     <label>Hero text<textarea name="hero_text" rows="3"><%= s.hero_text %></textarea></label>
+    <p class="muted">Tip: a stat value of <b>SDS/2, Tekla</b> is shown as the software logos.</p>
     <div class="row">
       <% for (const i of [1, 2, 3, 4]) { %>
         <div class="stack">
-          <label>Stat <%= i %> number<input name="stat_<%= i %>_value" maxlength="12" value="<%= s['stat_' + i + '_value'] %>"></label>
+          <label>Stat <%= i %> value<input name="stat_<%= i %>_value" maxlength="40" value="<%= s['stat_' + i + '_value'] %>"></label>
           <label>Stat <%= i %> label<input name="stat_<%= i %>_label" maxlength="40" value="<%= s['stat_' + i + '_label'] %>"></label>
         </div>
       <% } %>

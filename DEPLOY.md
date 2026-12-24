@@ -75,7 +75,7 @@ mkdir -p /srv/bluemars/app
 **From your Windows PC** (PowerShell, in `D:\BlueMars`), package the project without local data and copy it:
 
 ```powershell
-tar -czf $env:TEMP\bluemars.tgz --exclude=node_modules --exclude=storage --exclude=.env --exclude=.github --exclude="public/uploads/projects/*" -C D:\BlueMars .
+tar -czf $env:TEMP\bluemars.tgz --exclude=node_modules --exclude=storage --exclude=.env --exclude=.github --exclude="public/uploads/projects/*" --exclude="public/uploads/backgrounds/*" -C D:\BlueMars .
 scp $env:TEMP\bluemars.tgz root@203.0.113.10:/tmp/
 ```
 

@@ -1,5 +1,6 @@
 'use strict';
 // Formatting helpers, also exposed to templates as `u`.
+const { slugify } = require('./slug');
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -33,4 +34,26 @@ function formatNumber(n) {
   return Number.isFinite(x) ? x.toLocaleString('en-US') : n;
 }
 
-module.exports = { esc, accent, isCountable, paras, bullets, formatDate, formatNumber };
+/** "Blue Mars Private Limited" -> { main: 'Blue Mars', sub: 'Private Limited' } for the header lockup. */
+function brandName(name) {
+  const m = String(name || '').trim().match(/^(.+?)\s+((?:private|pvt\.?)\s+(?:limited|ltd\.?)|limited|ltd\.?|inc\.?|llc|llp)$/i);
+  return m ? { main: m[1], sub: m[2] } : { main: String(name || ''), sub: '' };
+}
+
+// Detailing software we can show as a logo in the stats strip.
+const SOFTWARE = [[/^sds\s*\/?\s*2$/i, 'SDS/2', '/img/software/sds2.svg'], [/^tekla(\s+structures)?$/i, 'Tekla', '/img/software/tekla.svg']];
+
+/** "SDS/2, Tekla" -> [{ name, logo }, ...] when every item has a logo; otherwise null (show as text). */
+function software(value) {
+  const parts = String(value || '').split(/\s*[,+&·|]\s*|\s+and\s+/i).filter(Boolean);
+  const found = parts.map((p) => SOFTWARE.find(([re]) => re.test(p))).filter(Boolean);
+  return parts.length && found.length === parts.length ? found.map(([, name, logo]) => ({ name, logo })) : null;
+}
+
+function fileSize(bytes) {
+  const n = Number(bytes) || 0;
+  if (n < 1024 * 1024) return `${Math.max(1, Math.round(n / 1024))} KB`;
+  return `${(n / 1024 / 1024).toFixed(1)} MB`;
+}
+
+module.exports = { esc, accent, isCountable, paras, bullets, formatDate, formatNumber, brandName, software, fileSize, slug: slugify };

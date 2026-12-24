@@ -1,0 +1,16 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { bg: 'drawings', crumbs: [['/projects', 'Projects']], crumb: 'Sample drawings', heading: 'Sample *drawings*', sub: 'Open PDF samples of our work: ISO views, erection drawings for main and misc steel, detail sheets, joist & deck and truss drawings.' }) %>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <% if (drawings.length) { %>
+      <%- include('../partials/drawing-list', { drawings }) %>
+      <p class="fine dnote">Samples are shared for reference only. Need something specific? <a class="link" href="/contact#enquiry">Ask our team</a>.</p>
+    <% } else { %>
+      <div class="empty"><h3>Samples coming soon</h3><p>Ask us for sample drawings that match your project type.</p><a class="btn btn--primary" href="/contact#enquiry">Request samples</a></div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

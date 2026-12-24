@@ -14,6 +14,8 @@ const enquiries = require('../controllers/admin/enquiry.controller');
 const applications = require('../controllers/admin/application.controller');
 const settings = require('../controllers/admin/settings.controller');
 const account = require('../controllers/admin/account.controller');
+const drawings = require('../controllers/admin/drawing.controller');
+const backgrounds = require('../controllers/admin/background.controller');
 
 const router = Router();
 
@@ -43,6 +45,14 @@ router.post('/projects/:id/delete', csrfCheck, projects.destroy);
 router.get('/services', services.index);
 router.post('/services/save', csrfCheck, services.save);
 router.post('/services/:id/delete', csrfCheck, services.destroy);
+
+router.get('/drawings', drawings.index);
+router.post('/drawings/save', upload.drawing, csrfCheck, drawings.save);
+router.post('/drawings/:id/delete', csrfCheck, drawings.destroy);
+
+router.get('/backgrounds', backgrounds.index);
+router.post('/backgrounds/upload', upload.backgrounds, csrfCheck, backgrounds.upload);
+router.post('/backgrounds/:id/delete', csrfCheck, backgrounds.destroy);
 
 router.get('/jobs', jobs.index);
 router.get('/jobs/new', jobs.create);

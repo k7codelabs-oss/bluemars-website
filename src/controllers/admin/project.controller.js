@@ -1,7 +1,8 @@
 'use strict';
 const Project = require('../../models/project.model');
 const images = require('../../services/image.service');
-const { str, int, bool, ids } = require('../../utils/validate');
+const { PROJECT_CATEGORIES } = require('../../database/content');
+const { str, int, bool, ids, oneOf } = require('../../utils/validate');
 const { uniqueSlug } = require('../../utils/slug');
 
 function renderForm(res, project, errors = []) {
@@ -9,14 +10,14 @@ function renderForm(res, project, errors = []) {
     title: project.id ? 'Edit project' : 'New project',
     project,
     images: project.id ? Project.images(project.id) : [],
-    categories: Project.allCategories(),
+    categories: PROJECT_CATEGORIES,
     errors,
   });
 }
 
 function fromBody(body) {
   return {
-    title: str(body.title, 160), category: str(body.category, 80), client: str(body.client, 120),
+    title: str(body.title, 160), category: oneOf(body.category, PROJECT_CATEGORIES, 'Other'), client: str(body.client, 120),
     location: str(body.location, 120), year: str(body.year, 10), scope: str(body.scope, 300), tonnage: str(body.tonnage, 40),
     summary: str(body.summary, 400), description: str(body.description, 20000),
     featured: bool(body.featured), published: bool(body.published), sort_order: int(body.sort_order),

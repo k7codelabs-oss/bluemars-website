@@ -1,20 +1,27 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
-<%- include('../partials/pagehead', { crumb: 'Services', heading: 'Services that *keep steel moving.*', sub: 'Complete steel detailing deliverables, produced in SDS/2 and checked before they reach your shop.' }) %>
+<%- include('../partials/pagehead', { bg: 'services', crumb: 'Services', heading: 'Services that *keep steel moving.*', sub: 'Main and misc steel detailing, BIM, take-offs and connection design, produced in SDS/2 and Tekla and checked before they reach your shop.' }) %>
 
 <section class="section section--tight">
   <div class="wrap srows">
-    <% services.forEach((s, i) => { %>
-      <article class="srow" id="service-<%= s.id %>" data-reveal>
-        <div class="card__ic"><%- include('../partials/icon', { name: s.icon }) %></div>
-        <div>
-          <h2><%= s.title %></h2>
-          <p><%= s.summary %></p>
-          <% if (s.description) { %><div class="prose"><%- u.paras(s.description) %></div><% } %>
-        </div>
-        <a class="btn btn--ghost btn--sm" href="/contact?service=<%= encodeURIComponent(s.title) %>#enquiry">Get a quote <%- include('../partials/icon', { name: 'arrow' }) %></a>
-      </article>
-    <% }) %>
+    <% const named = groups.some((g) => g.name); %>
+    <% for (const g of groups) { %>
+      <div class="sgroup" <%- g.name ? `id="group-${u.slug(g.name)}"` : '' %> data-reveal>
+        <span class="kicker"><%= g.name || (named ? 'More services' : 'What we do') %></span>
+        <% if (g.name) { %><h2 class="sgroup__title"><%= g.name %></h2><p class="sgroup__sub"><%= g.items.map((s) => s.menu_label || s.title).join(' · ') %></p><% } %>
+      </div>
+      <% for (const s of g.items) { %>
+        <article class="srow" id="service-<%= s.id %>" data-reveal>
+          <div class="card__ic"><%- include('../partials/icon', { name: s.icon }) %></div>
+          <div>
+            <h2><%= s.title %></h2>
+            <p><%= s.summary %></p>
+            <% if (s.description) { %><div class="prose"><%- u.paras(s.description) %></div><% } %>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="/contact?service=<%= encodeURIComponent(s.title) %>#enquiry">Get a quote <%- include('../partials/icon', { name: 'arrow' }) %></a>
+        </article>
+      <% } %>
+    <% } %>
   </div>
 </section>
 

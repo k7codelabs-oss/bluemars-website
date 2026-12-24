@@ -1,0 +1,26 @@
+<%- include('../partials/top') %>
+<p class="muted">Sample drawing sets appear in the <b>Projects</b> menu, in the home page hero (<b>Sample drawings</b>) and on the <a href="/drawings" target="_blank" rel="noopener">Sample drawings page ↗</a>.
+  Upload one PDF per set (max 25 MB). Sets without a PDF are listed as <i>Available on request</i>.</p>
+<% for (const d of [...drawings, { id: '', title: '', slug: '', file: '', size: 0, sort_order: drawings.length, published: 1 }]) { %>
+  <form class="panel pad form svcform" method="post" action="/admin/drawings/save" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="id" value="<%= d.id %>">
+    <h3><%= d.id ? d.title : '+ Add a sample drawing set' %>
+      <% if (d.id) { %><% if (d.file) { %><span class="pill pill--open">PDF · <%= u.fileSize(d.size) %></span><% } else { %><span class="pill">No PDF yet</span><% } %><% } %></h3>
+    <div class="row">
+      <label>Title<input name="title" maxlength="120" value="<%= d.title %>" <%= d.id ? 'required' : '' %>></label>
+      <label>Order<input type="number" name="sort_order" value="<%= d.sort_order %>"></label>
+      <label><%= d.file ? 'Replace PDF' : 'PDF file' %><input type="file" name="pdf" accept="application/pdf,.pdf"></label>
+    </div>
+    <div class="row row--end">
+      <label class="check"><input type="checkbox" name="published" <%= d.published ? 'checked' : '' %>> Shown on the website</label>
+      <% if (d.file) { %>
+        <a href="/drawings/<%= d.slug %>" target="_blank" rel="noopener">Open PDF ↗</a>
+        <label class="check danger"><input type="checkbox" name="remove_file"> Remove PDF</label>
+      <% } %>
+      <button class="btn btn--primary" type="submit"><%= d.id ? 'Save' : 'Add set' %></button>
+      <% if (d.id) { %><button class="btn btn--danger" type="submit" formaction="/admin/drawings/<%= d.id %>/delete" formenctype="application/x-www-form-urlencoded" data-confirm-btn="Delete this sample drawing set and its PDF?">Delete</button><% } %>
+    </div>
+  </form>
+<% } %>
+<%- include('../partials/bottom') %>
